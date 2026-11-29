@@ -1,8 +1,31 @@
-# A linha abaixo determina que o diretório node_modules não será enviado ao repositório remoto
-node_modules
-package-lock.json
-.DS_Store
-.github
-# Arquivos de variáveis de ambiente (não versionar)
+# Variáveis de ambiente
 .env
-.env.dev
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Backups
+backup/
+backups/
+*.dump
+
+# Chaves privadas
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Arquivos do macOS
+.DS_Store
+
+# Máquinas virtuais
+*.utm/
+*.vdi
+*.vmdk
+*.qcow2

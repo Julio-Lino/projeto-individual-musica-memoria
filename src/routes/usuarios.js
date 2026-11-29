@@ -1,16 +1,16 @@
 var express = require("express");
 var router = express.Router();
+const auth = require("../middleware/auth");
 
 var usuarioController = require("../controllers/usuarioController");
 
-// recebe os dados do cadastro.html e manda para o controller
-router.post("/cadastrar", function (req, res) {
+router.post("/cadastrar", auth.limit(10, 900000), function (req, res) {
     usuarioController.cadastrar(req, res);
 });
 
-// recebe os dados do login.html e manda para o controller
-router.post("/autenticar", function (req, res) {
+router.post("/autenticar", auth.limit(15, 900000), function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
+router.post("/sair", (req, res) => { auth.logout(req, res); res.sendStatus(204); });
 module.exports = router;

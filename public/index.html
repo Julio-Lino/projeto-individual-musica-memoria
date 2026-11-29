@@ -433,7 +433,6 @@
 <script src="js/main.js"></script>
 <script>
 
-    // menu, saudação e botões de acordo com o login
     montarMenu();
 
     function saudacao() {
@@ -450,7 +449,6 @@
 
     saudacao();
 
-    // quem já tem conta vai direto para a tela de publicar
     if (estaLogado()) {
         cta_contar.href = 'publicar.html';
         cta_final.href = 'publicar.html';
@@ -473,7 +471,6 @@
         'var(--c-energia)'
     ];
 
-    // dados que chegam da API
     let historias = [];
     let destaqueAtual = 0;
 
@@ -544,7 +541,6 @@
         mostrarDestaque(destaqueAtual < historias.length ? destaqueAtual : 0);
     }
 
-    // coloca uma história no painel "Em destaque", com o player do Spotify
     function mostrarDestaque(i) {
         destaqueAtual = i;
         let h = historias[i];
@@ -690,7 +686,6 @@
             desenharNumeros();
             desenharHistorias();
 
-            // as capas chegam depois; se o Spotify falhar ou demorar, a Home já está pronta
             return buscarInfoSpotify(idsSpotifyDe(historias.slice(0, 12))).then(function () {
                 if (idsSpotifyDe(historias.slice(0, 12)).length > 0) {
                     desenharHistorias();

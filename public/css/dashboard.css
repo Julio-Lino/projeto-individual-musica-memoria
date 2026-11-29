@@ -31,8 +31,6 @@ a{
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
-/* ESTRUTURA: menu lateral + conteúdo */
 .app{
   display:grid;
   grid-template-columns:230px 1fr;
@@ -135,8 +133,6 @@ h1 em{
   font-size:16px;
   margin:8px 0 0;
 }
-
-/* ABAS */
 .tabs{
   display:inline-flex;
   gap:4px;
@@ -163,8 +159,6 @@ h1 em{
   background:var(--green);
   color:#0b2a14;
 }
-
-/* CARTÕES */
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -222,8 +216,6 @@ h1 em{
   margin:0;
   line-height:1.5;
 }
-
-/* KPIs */
 .kpis{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -265,8 +257,6 @@ h1 em{
 .topo .kpis .kpi b{
   font-size:32px;
 }
-
-/* ROSCA + LEGENDA */
 .rosca{
   display:flex;
   align-items:center;
@@ -315,8 +305,6 @@ h1 em{
   position:relative;
   height:230px;
 }
-
-/* ARTISTAS / LISTAS */
 .artistas{
   display:flex;
   gap:18px;
@@ -416,8 +404,6 @@ h1 em{
   border-color:var(--green);
   color:var(--green);
 }
-
-/* MÚSICA QUE MARCOU */
 .memoria{
   display:flex;
   gap:20px;
@@ -492,8 +478,6 @@ h1 em{
   color:var(--green);
   font-weight:700;
 }
-
-/* RESPONSIVO */
 @media(max-width:1000px){
   .app{
     grid-template-columns:1fr;
@@ -530,8 +514,6 @@ h1 em{
     font-size:32px;
   }
 }
-
-/* QUESTIONÁRIO */
 .q-box{
   max-width:680px;
 }
@@ -726,8 +708,6 @@ h1 em{
 .marcou b{
   font-size:16px;
 }
-
-/* PERFIL */
 .perfil-topo{
   display:flex;
   align-items:center;
@@ -767,8 +747,6 @@ h1 em{
   gap:12px;
   flex-wrap:wrap;
 }
-
-/* PERFIL: botão de remover música */
 .lista .remover{
   font-family:inherit;
   font-size:12px;

@@ -1,15 +1,6 @@
-/* =====================================================================
-   Além do Som: estilos só da Home (carregado depois do home.css)
-   Ideia: nostalgia moderna, SEM mudar a paleta do site (fundo escuro, verde da
-   marca e cinzas). Mesma fonte do site (Inter), vinil, ondas sonoras sutis e uma
-   carta com a foto em polaroid.
-   ===================================================================== */
-
 :root{
   --leitura:#bfc5c1;
 }
-
-/* ---------- ABERTURA ---------- */
 .hero{
   padding:48px 32px 28px;
   background:linear-gradient(180deg,var(--hero) 0%,rgba(26,74,43,.55) 55%,rgba(18,18,18,0) 100%);
@@ -46,8 +37,6 @@
 .btn.o{
   padding:0 30px;
 }
-
-/* vinil girando devagar */
 .vinil{
   width:min(340px,76vw);
   margin:0 auto;
@@ -79,8 +68,6 @@
   background:rgba(0,0,0,.3);
   border:1px solid rgba(255,255,255,.04);
 }
-
-/* ---------- ONDAS SONORAS (divisores) ---------- */
 .divisor{
   display:block;
   width:100%;
@@ -95,8 +82,6 @@
 .hero + .divisor{
   margin-top:8px;
 }
-
-/* ---------- SOBRE O PROJETO ---------- */
 .porque{
   max-width:1100px;
   margin:72px auto 0;
@@ -196,8 +181,6 @@
   color:#8a8a8a;
   margin:18px 0 0;
 }
-
-/* ---------- SOBRE MIM (carta com foto em polaroid) ---------- */
 .autor{
   max-width:1000px;
   margin:64px auto 0;
@@ -223,8 +206,6 @@
   box-shadow:0 12px 28px rgba(0,0,0,.45);
   transform:rotate(-2.6deg);
 }
-
-/* pedaço de fita adesiva */
 .polaroid::before{
   content:"";
   position:absolute;
@@ -295,8 +276,6 @@
   color:var(--green);
   margin:28px 0 0;
 }
-
-/* ---------- CONVITE FINAL ---------- */
 .convite{
   text-align:center;
   max-width:640px;
@@ -318,8 +297,6 @@
   color:var(--leitura);
   margin:0 0 30px;
 }
-
-/* ---------- RODAPÉ ---------- */
 .rodape{
   border-top:1px solid #262626;
   margin-top:72px;
@@ -342,8 +319,6 @@
 .rodape span{
   color:var(--green);
 }
-
-/* ---------- RESPONSIVO ---------- */
 @media(max-width:1000px){
   .hero-grid{
     grid-template-columns:1fr;
@@ -404,8 +379,6 @@
     column-count:1;
   }
 }
-
-/* quem prefere menos movimento não vê o vinil girar */
 @media(prefers-reduced-motion:reduce){
   .vinil svg{
     animation:none;

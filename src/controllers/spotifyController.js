@@ -1,7 +1,7 @@
 var spotifyService = require("../services/spotifyService");
 
 function responderErro(res, erro) {
-    // o texto do erro aparece no terminal do servidor para ajudar a descobrir o problema
+
     console.log("\nErro ao falar com o Spotify: ", erro.name, erro.message);
 
     if (erro.message == "SPOTIFY_NAO_CONFIGURADO") {
@@ -19,11 +19,10 @@ function responderErro(res, erro) {
     }
 }
 
-// GET /spotify/buscar?q=evidencias
 function buscar(req, res) {
     var texto = req.query.q;
 
-    if (texto == undefined || String(texto).trim().length < 2) {
+    if (typeof texto !== "string" || texto.trim().length < 2 || texto.length > 150) {
         res.status(400).send("Digite pelo menos 2 letras para buscar.");
     } else {
         spotifyService.buscar(String(texto).trim())
@@ -36,7 +35,6 @@ function buscar(req, res) {
     }
 }
 
-// GET /spotify/musicas?ids=ID1,ID2,ID3
 function musicas(req, res) {
     var texto = req.query.ids;
 
@@ -45,7 +43,6 @@ function musicas(req, res) {
         return;
     }
 
-    // só aceita ids no formato do Spotify (22 letras/números), sem repetir, no máximo 20
     var recebidos = String(texto).split(",");
     var ids = [];
 

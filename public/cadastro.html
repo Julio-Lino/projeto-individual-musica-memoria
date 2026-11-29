@@ -206,7 +206,7 @@
 </body>
 
 <script>
-    // mostra ou esconde a senha
+
     function verSenha() {
         if (ipt_senha.type === 'password') {
             ipt_senha.type = 'text';
@@ -215,7 +215,6 @@
         }
     }
 
-    // mostra ou esconde a confirmação da senha
     function verConfirmar() {
         if (ipt_confirmar.type === 'password') {
             ipt_confirmar.type = 'text';
@@ -230,7 +229,6 @@
         let senha = ipt_senha.value;
         let confirmar = ipt_confirmar.value;
 
-        // confere se a senha tem pelo menos uma letra e um número
         let temLetra = false;
         let temNumero = false;
 
@@ -260,7 +258,6 @@
             div_msg.style.color = '#22c55e';
             div_msg.innerHTML = 'Criando sua conta...';
 
-            // envia os dados para a API (rota /usuarios/cadastrar)
             fetch('/usuarios/cadastrar', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -280,7 +277,7 @@
                 } else {
                     resposta.text().then(function (texto) {
                         div_msg.style.color = '#f87171';
-                        div_msg.innerHTML = texto;
+                        div_msg.textContent = texto;
                     });
                 }
             }).catch(function () {

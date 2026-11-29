@@ -1,7 +1,5 @@
-// Funções usadas em mais de uma página (index.html e publicar.html)
 
-// troca < > & " ' por códigos, para que um texto digitado por alguém
-// nunca vire HTML/JavaScript quando for colocado na tela
+
 function escapar(texto) {
     if (texto == null) {
         return '';
@@ -14,7 +12,6 @@ function escapar(texto) {
         .replace(/'/g, '&#39;');
 }
 
-// transforma a data do banco em "há 5 min", "há 3 h", "há 2 d"
 function tempoAtras(dataTexto) {
     let minutos = Math.floor((Date.now() - new Date(dataTexto).getTime()) / 60000);
 
@@ -30,19 +27,16 @@ function tempoAtras(dataTexto) {
     return 'há ' + Math.floor(minutos / 1440) + ' d';
 }
 
-// player embutido do Spotify (não precisa de chave nem de login para aparecer)
 function playerSpotify(idSpotify, altura) {
+    if (!/^[A-Za-z0-9]{22}$/.test(idSpotify)) return "";
     return `<iframe src="https://open.spotify.com/embed/track/${escapar(idSpotify)}?utm_source=generator&theme=0"
         width="100%" height="${altura}" frameborder="0" loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         style="border-radius: 12px; border: 0"></iframe>`;
 }
 
-// ---------- capas e fotos que vêm do Spotify (via nosso servidor) ----------
+let infoMusicas = Object.create(null);
 
-let infoMusicas = {};   // idSpotify -> { capa, fotoArtista, musica, artista }
-
-// pergunta ao nosso servidor a capa/foto de cada música (o servidor pergunta ao Spotify)
 function buscarInfoSpotify(ids) {
     let novos = [];
     for (let i = 0; i < ids.length; i++) {
@@ -68,11 +62,10 @@ function buscarInfoSpotify(ids) {
             }
         })
         .catch(function () {
-            // sem Spotify o site continua funcionando, só sem as capas
+
         });
 }
 
-// pega os idSpotify de uma lista (ignora vazios e repetidos)
 function idsSpotifyDe(lista) {
     let ids = [];
     for (let i = 0; i < lista.length; i++) {
@@ -83,20 +76,19 @@ function idsSpotifyDe(lista) {
     return ids;
 }
 
-// ---------- MENU DO TOPO (muda se a pessoa está logada ou não) ----------
-
 function estaLogado() {
     return sessionStorage.EMAIL_USUARIO != undefined && sessionStorage.NOME_USUARIO != undefined;
 }
 
-// sai da conta e volta para a Home
-function sair() {
+async function sair() {
+    try {
+        const resposta = await fetch("/usuarios/sair", { method: "POST" });
+        if (!resposta.ok) throw new Error();
+    } catch { alert("Não foi possível encerrar a sessão. Tente novamente."); return; }
     sessionStorage.clear();
     window.location = 'index.html';
 }
 
-// Sem login: só Comunidade e Entrar.
-// Com login: Comunidade, Publicar, Questionário, Dashboard, Perfil e Sair.
 function montarMenu() {
     let html = '<a href="comunidade.html">Comunidade</a>';
 

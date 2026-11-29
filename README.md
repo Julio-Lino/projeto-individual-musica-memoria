@@ -42,7 +42,7 @@ Projeto individual de **Pesquisa e Inovação** da **São Paulo Tech School** (C
 ## ✨ Funcionalidades
 
 - **Home acolhedora:** abertura com um vinil, o texto **Sobre o projeto** (o porquê da plataforma), histórias em destaque, navegação por sentimento, o que a comunidade está sentindo e o **Sobre mim**, uma carta do autor.
-- **Cadastro e login** de usuários, com validação das senhas e sessão guardada no navegador.
+- **Cadastro e login** de usuários, com validação das senhas e sessão autenticada no servidor.
 - **Publicar uma música** com o sentimento que ela desperta e a lembrança que carrega. A música é buscada na **API do Spotify**, com capa e player.
 - **Comunidade pública:** qualquer pessoa vê todas as músicas e lembranças, filtra por sentimento e ouve cada música no player embutido.
 - **Oito sentimentos:** Saudade, Alegria, Amor, Esperança, Nostalgia, Conforto, Tristeza e Energia.
@@ -111,7 +111,7 @@ flowchart LR
 | **Player embutido do Spotify** | Tocar as músicas dentro do site |
 | **Chart.js 4** | Gráficos da dashboard (carregado por CDN) |
 | **Google Fonts** | Inter (fonte de todo o site) |
-| **nodemon** | Reinicia o servidor ao salvar (`npm run dev`) |
+| **nodemon** | Reinicia o servidor ao salvar (`npm start`) |
 
 ---
 
@@ -143,7 +143,7 @@ projeto-individual-musica-memoria/
     ├── database/
     │   ├── config.js             # conexão com o MySQL
     │   ├── script-tabelas.sql    # banco completo (apaga o fórum!)
-    │   └── script-questionario.sql  # só as tabelas do questionário
+    │   └── script-tabelas.sql  # só as tabelas do questionário
     ├── routes/                   # usuarios, historias, sentimentos,
     │                             # spotify, questionario, dashboard
     ├── controllers/
@@ -184,7 +184,7 @@ erDiagram
 **Scripts**
 
 - `script-tabelas.sql` cria o banco completo. ⚠️ Para um banco novo, cria as tabelas do projeto; os comandos de recriação do questionário apagam suas respostas anteriores.
-- `script-questionario.sql` cria **só** as tabelas do questionário, sem mexer no fórum. Use este se o banco já existe com histórias que você quer manter. É necessário que `usuario` e `sentimento` já existam.
+- `script-tabelas.sql` cria **só** as tabelas do questionário, sem mexer no fórum. Use este se o banco já existe com histórias que você quer manter. É necessário que `usuario` e `sentimento` já existam.
 
 ---
 
@@ -199,32 +199,32 @@ erDiagram
 **Passo a passo**
 
 1. Baixe ou clone o repositório e entre na pasta do projeto.
-2. No MySQL Workbench, abra o `src/database/script-tabelas.sql` e execute (ícone do raio).
+2. Apenas para uma instalação nova, execute `src/database/script-tabelas.sql` no MySQL Workbench. Se já possui o banco, não execute esse script novamente.
 3. Crie no MySQL um usuário com acesso ao banco `trilhasonora`, ou use o que você já tem.
-4. Preencha o `.env.dev` (tabela abaixo).
+4. Copie `.env.example` para `.env` e preencha suas credenciais (tabela abaixo).
 5. Instale as dependências e inicie o servidor:
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
-6. Abra no navegador o endereço que aparece no terminal. Com os valores de exemplo é `http://localhost:8080`.
+6. Abra no navegador o endereço que aparece no terminal. Com os valores de exemplo é `http://localhost:3300`.
 
 **Variáveis de ambiente**
 
-O `app.js` usa o `.env.dev` em desenvolvimento e o `.env` em produção (a escolha está nas duas primeiras linhas do arquivo).
+Por padrão, o servidor usa `.env`. Para usar `.env.dev`, inicie com `AMBIENTE_PROCESSO=desenvolvimento npm start`. Para a VM, configure DB_HOST com o IP privado e DB_PORT=3307.
 
 | Variável | Para que serve | Exemplo |
 |---|---|---|
-| `AMBIENTE_PROCESSO` | `desenvolvimento` ou `producao` | `desenvolvimento` |
+| `AMBIENTE_PROCESSO` | `desenvolvimento` ou `producao` | `producao` |
 | `DB_HOST` | Endereço do MySQL | `localhost` |
 | `DB_PORT` | Porta do MySQL | `3306` |
 | `DB_DATABASE` | Nome do banco | `trilhasonora` |
 | `DB_USER` | Usuário do MySQL | `trilhasonora` |
 | `DB_PASSWORD` | Senha do MySQL (use aspas se tiver caracteres especiais) | `'minha_senha'` |
 | `APP_HOST` | Endereço do servidor | `localhost` |
-| `APP_PORT` | Porta do servidor | `8080` |
+| `APP_PORT` | Porta do servidor | `3300` |
 | `SPOTIFY_CLIENT_ID` | Chave pública do app do Spotify | `abc123...` |
 | `SPOTIFY_CLIENT_SECRET` | Chave **secreta** do app do Spotify | `xyz789...` |
 
@@ -238,10 +238,10 @@ O Spotify é usado para **buscar músicas, capas e fotos de artistas**. Sem ele,
 
 1. Entre em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) e clique em **Create app**.
 2. Preencha o nome e uma descrição curta.
-3. Em **Redirect URI**, coloque `http://127.0.0.1:8080`. O campo é obrigatório, mas o projeto não usa o redirecionamento.
+3. Em **Redirect URI**, coloque `http://127.0.0.1:3300`. O campo é obrigatório, mas o projeto não usa o redirecionamento.
 4. Marque **Web API** e salve.
-5. Em **Settings**, copie o **Client ID** e o **Client secret** para o `.env.dev`.
-6. Reinicie o servidor e teste em `http://localhost:8080/spotify/buscar?q=evidencias`.
+5. Em **Settings**, copie o **Client ID** e o **Client secret** para o `.env`.
+6. Reinicie o servidor e teste em `http://localhost:3300/spotify/buscar?q=evidencias (após entrar na conta)`.
 
 **Como funciona por baixo**
 
@@ -324,30 +324,15 @@ A dashboard usa **apenas dados do próprio banco**: não depende da API do Spoti
 
 ## 🔒 Segurança
 
-**O que o projeto já faz**
+- Consultas parametrizadas com prepared statements no banco de dados. O questionário é gravado em uma transação.
+- Senhas novas com scrypt e salt aleatório. Hashes SHA-1 antigos são migrados após login válido; contas com senha em texto puro precisam redefinir a senha.
+- Sessões de servidor com cookies HttpOnly e SameSite=Strict, válidas por oito horas. O servidor verifica a identidade nas rotas privadas; o sessionStorage só auxilia a interface.
+- Limites de requisições, validações no servidor, restrição de origem e cabeçalhos HTTP de proteção.
+- Credenciais apenas em arquivos de ambiente ignorados pelo Git.
 
-- **Consultas parametrizadas** em todo o SQL (`?`), o que evita SQL injection.
-- **Texto escapado na tela:** tudo que vem de usuários passa por `escapar()` antes de entrar no HTML, o que evita XSS.
-- **Só o autor altera ou apaga** as próprias histórias.
-- **A chave secreta do Spotify fica só no servidor** e nunca vai para o navegador.
-- A senha **não volta** nas respostas da API.
-- Validação de todos os dados recebidos (campos vazios, tamanhos, notas de 1 a 5, ids válidos).
+Para implantação pública, use HTTPS, configure COOKIE_SECURE=true e APP_ORIGIN com a origem HTTPS. As sessões e limites são locais ao processo; para múltiplas instâncias, utilize armazenamento compartilhado. A política de conteúdo ainda permite scripts inline por compatibilidade com o frontend acadêmico. O fórum é público: use dados fictícios em demonstrações.
 
-**⚠️ Antes de publicar no GitHub**
-
-O `.gitignore` atual **não ignora** o `.env` nem o `.env.dev`, que guardam a senha do banco e a chave do Spotify. Adicione ao `.gitignore`:
-
-```text
-.env
-.env.dev
-```
-
-Se algum desses arquivos já foi enviado, gere uma chave nova no Spotify e troque a senha do banco.
-
-**Limites conhecidos (por ser um projeto acadêmico)**
-
-- As senhas são guardadas em **texto puro**. Em um sistema real, use hash (por exemplo, bcrypt).
-- A sessão fica no `sessionStorage` do navegador, e a API **confia no id do usuário enviado pela tela**. Em um sistema real, use sessões ou tokens (JWT) verificados no servidor.
+Se credenciais já foram versionadas, revogue-as e limpe o histórico do repositório original antes de publicar. Esta distribuição não contém o histórico Git nem arquivos de ambiente reais.
 
 ---
 
@@ -355,14 +340,14 @@ Se algum desses arquivos já foi enviado, gere uma chave nova no Spotify e troqu
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
-| `Table 'trilhasonora.tentativa' doesn't exist` | As tabelas do questionário não foram criadas. | Execute o `script-questionario.sql` no MySQL Workbench. |
-| Erro de `fk_sentimento` nulo ao rodar o script do questionário | A tabela `sentimento` está vazia ou com nomes diferentes. | Rode o `script-tabelas.sql` completo (apaga o fórum). |
-| `O Spotify ainda não foi configurado no servidor` | As linhas `SPOTIFY_*` estão vazias, ou você editou o `.env` em vez do `.env.dev`. | Preencha o `.env.dev` e reinicie o servidor. |
+| `Table 'trilhasonora.tentativa' doesn't exist` | As tabelas do questionário não foram criadas. | Execute o `script-tabelas.sql` no MySQL Workbench. |
+| Erro de `fk_sentimento` nulo ao rodar o script do questionário | A tabela `sentimento` está vazia ou com nomes diferentes. | Confira os sentimentos e o esquema antes de corrigir os dados. Não recrie um banco existente. |
+| `O Spotify ainda não foi configurado no servidor` | As linhas `SPOTIFY_*` estão vazias, ou você editou o `.env` em vez do `.env.dev`. | Preencha o `.env` e reinicie o servidor. |
 | `As chaves do Spotify no .env não foram aceitas` | Espaço, aspas ou letra faltando na chave. | Copie de novo as chaves, sem espaços. |
 | `O Spotify recusou o acesso` (403) | A conta dona do app precisa ter o Premium ativo. | Verifique a assinatura. O site continua funcionando sem as capas. |
 | `O Spotify limitou as consultas` (429) | Muitas consultas seguidas. | Espere um pouco e tente de novo. |
 | `ECONNREFUSED` ou `Access denied` no terminal | MySQL desligado, ou usuário e senha errados no `.env.dev`. | Confira o MySQL e as variáveis `DB_*`. |
-| A página abre mas os dados não carregam | Você abriu o HTML direto, sem o servidor. | Acesse pelo endereço do servidor (`http://localhost:8080`). |
+| A página abre mas os dados não carregam | Você abriu o HTML direto, sem o servidor. | Acesse pelo endereço do servidor (`http://localhost:3300`). |
 | Gráficos da dashboard não aparecem | O Chart.js é carregado pela internet. | Confira a conexão. A legenda e os números continuam aparecendo. |
 | Aparece "JL" no lugar da minha foto | A imagem `public/assets/julio.jpg` não existe. | Salve a sua foto com esse nome nessa pasta. |
 
@@ -440,3 +425,5 @@ O projeto parte da base de API do **web-data-viz** (São Paulo Tech School / Ban
 ---
 
 <p align="center">Feito com 🎧 e muitas memórias.</p>
+
+A documentação acadêmica original foi excluída desta distribuição pública por conter identificação pessoal no nome do arquivo. Guarde-a separadamente.

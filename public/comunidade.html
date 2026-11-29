@@ -250,7 +250,6 @@
 <script src="js/main.js"></script>
 <script>
 
-    // esta página é pública: qualquer pessoa pode ver (o menu muda se estiver logada)
     montarMenu();
 
     if (estaLogado()) {
@@ -272,11 +271,11 @@
 
     let tamanhoDoLote = 12;
 
-    let todas = [];          // todas as histórias que vieram do banco
-    let filtradas = [];      // as que passam pelo filtro de sentimento
-    let renderizados = 0;    // quantas já estão na tela
-    let sentimentoAtual = ''; // '' = todas
-    let versao = 0;          // evita desenhar uma lista antiga se o filtro mudou no meio do caminho
+    let todas = [];
+    let filtradas = [];
+    let renderizados = 0;
+    let sentimentoAtual = '';
+    let versao = 0;
 
     function corDoSentimento(nome) {
         let posicao = nomesSentimentos.indexOf(nome);
@@ -298,7 +297,6 @@
             desenharResumo();
             desenharFiltros();
 
-            // permite abrir já filtrado: comunidade.html?sentimento=Amor
             let pedido = new URLSearchParams(window.location.search).get('sentimento');
             filtrar(nomesSentimentos.indexOf(pedido) != -1 ? pedido : '');
         })
@@ -353,7 +351,6 @@
             }
         }
 
-        // marca o botão do filtro escolhido
         document.getElementById('fl_todas').classList.toggle('on', sentimento == '');
         for (let i = 0; i < nomesSentimentos.length; i++) {
             document.getElementById('fl_' + i).classList.toggle('on', nomesSentimentos[i] == sentimento);
@@ -380,14 +377,13 @@
         carregarMais();
     }
 
-    // desenha o próximo lote (a capa de cada música vem do Spotify, só dos que vão aparecer)
     function carregarMais() {
         let minhaVersao = versao;
         let lote = filtradas.slice(renderizados, renderizados + tamanhoDoLote);
         let primeiro = renderizados;
 
         buscarInfoSpotify(idsSpotifyDe(lote)).then(function () {
-            // o filtro mudou enquanto esperávamos: esse lote já não vale
+
             if (minhaVersao != versao) {
                 return;
             }
@@ -447,7 +443,6 @@
             </article>`;
     }
 
-    // abre/fecha o player do Spotify embutido naquela música
     function alternarPlayer(indice) {
         let caixa = document.getElementById('player_' + indice);
 

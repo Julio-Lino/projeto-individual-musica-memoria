@@ -91,11 +91,10 @@
 <script src="js/main.js"></script>
 <script>
 
-    // só entra quem está logado (se não estiver, vai para o login)
     validarSessao();
 
-    let perguntas = [];    // vêm do banco (rota /questionario/perguntas)
-    let escolhas = [];     // id da alternativa escolhida em cada pergunta
+    let perguntas = [];
+    let escolhas = [];
     let humor = 0;
     let artista = '';
     let musica = '';
@@ -118,7 +117,7 @@
             perguntas = lista;
 
             if (perguntas.length == 0) {
-                q_aviso.innerHTML = 'O questionário ainda não tem perguntas. Rode o script do banco (script-questionario.sql).';
+                q_aviso.innerHTML = 'O questionário ainda não tem perguntas. Rode o script do banco (script-tabelas.sql).';
             } else {
                 btn_iniciar.disabled = false;
             }
@@ -128,7 +127,7 @@
         });
 
     function totalPassos() {
-        // as perguntas do banco + humor + artista + música
+
         return perguntas.length + 3;
     }
 
@@ -150,7 +149,7 @@
         btn_avancar.innerHTML = passo == total - 1 ? 'Enviar respostas' : 'Avançar';
 
         if (passo < perguntas.length) {
-            // pergunta de múltipla escolha
+
             q_texto.innerHTML = escapar(perguntas[passo].texto);
             q_opcoes.innerHTML = '';
 
@@ -161,7 +160,7 @@
                 q_opcoes.innerHTML += `<button type="button" class="op ${marcada}" onclick="escolherAlternativa(${i})">${escapar(alternativa.texto)}</button>`;
             }
         } else if (passo == perguntas.length) {
-            // humor de 1 a 5
+
             q_texto.innerHTML = 'A música melhora o seu humor?';
             q_opcoes.innerHTML = '<div class="escala" id="escala"></div>';
 
@@ -260,7 +259,7 @@
 
     function erroAoEnviar(mensagem) {
         q_msg.style.color = '#f87171';
-        q_msg.innerHTML = mensagem;
+        q_msg.textContent = mensagem;
         btn_avancar.disabled = false;
         btn_voltar.disabled = false;
     }

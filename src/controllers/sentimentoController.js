@@ -6,7 +6,7 @@ function listar(req, res) {
             res.json(resultado);
         })
         .catch(function (erro) {
-            console.log("\nHouve um erro ao buscar os sentimentos! Erro: ", erro.sqlMessage || erro);
+            console.log("\nHouve um erro ao buscar os sentimentos! Erro: ", erro.code || erro.name);
             res.status(500).send("Houve um erro ao buscar os sentimentos.");
         });
 }

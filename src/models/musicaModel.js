@@ -1,7 +1,5 @@
 var database = require("../database/config");
 
-// Devolve o id da música: se ela já existe (mesmo nome + artista, ou mesmo idSpotify)
-// reaproveita; se não existe, cria. Assim "Evidências" nunca vira duas músicas.
 function buscarOuCriar(nome, artista, idSpotify) {
     var instrucaoSql = `
         INSERT INTO musica (nome, artista, idSpotify) VALUES (?, ?, ?)

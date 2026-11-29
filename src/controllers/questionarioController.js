@@ -1,15 +1,14 @@
 var questionarioModel = require("../models/questionarioModel");
 
 function responderErro(res, erro, mensagem) {
-    console.log("\n" + mensagem + " Erro: ", erro.sqlMessage || erro);
+    console.log("\n" + mensagem + " Erro: ", erro.code || erro.name);
     if (erro.code == "ER_NO_SUCH_TABLE") {
-        res.status(500).send("As tabelas do questionário ainda não existem no banco. Rode o arquivo src/database/script-questionario.sql no MySQL Workbench e tente de novo.");
+        res.status(500).send("As tabelas do questionário ainda não existem no banco.");
         return;
     }
     res.status(500).send(mensagem);
 }
 
-// GET /questionario/perguntas
 function perguntas(req, res) {
     questionarioModel.listarPerguntas()
         .then(function (lista) {
@@ -20,9 +19,6 @@ function perguntas(req, res) {
         });
 }
 
-// POST /questionario/responder/:idUsuario
-// body: respostasServer (ids das alternativas, uma por pergunta), humorServer (1 a 5),
-//       artistaServer, musicaServer
 function responder(req, res) {
     var idUsuario = req.params.idUsuario;
     var ids = req.body.respostasServer;
@@ -34,7 +30,7 @@ function responder(req, res) {
         res.status(403).send("O id do usuário está indefinido!");
         return;
     }
-    if (!Array.isArray(ids) || ids.length == 0) {
+    if (!Array.isArray(ids) || ids.length == 0 || ids.length > 100) {
         res.status(400).send("As respostas estão indefinidas!");
         return;
     }
@@ -51,11 +47,11 @@ function responder(req, res) {
         res.status(400).send("O humor precisa ser um número de 1 a 5!");
         return;
     }
-    if (artista == undefined || String(artista).trim() == "" || String(artista).trim().length > 100) {
+    if (typeof artista !== "string" || String(artista).trim() == "" || String(artista).trim().length > 100) {
         res.status(400).send("Escreva o artista (até 100 letras)!");
         return;
     }
-    if (musica == undefined || String(musica).trim() == "" || String(musica).trim().length > 100) {
+    if (typeof musica !== "string" || String(musica).trim() == "" || String(musica).trim().length > 100) {
         res.status(400).send("Escreva a música (até 100 letras)!");
         return;
     }
@@ -63,7 +59,6 @@ function responder(req, res) {
     artista = String(artista).trim();
     musica = String(musica).trim();
 
-    // confere se todas as perguntas foram respondidas, uma alternativa em cada
     Promise.all([
         questionarioModel.contarPerguntas(),
         questionarioModel.conferirAlternativas(ids)
@@ -77,18 +72,8 @@ function responder(req, res) {
                 return;
             }
 
-            return questionarioModel.criarTentativa(idUsuario, humor, artista, musica)
-                .then(function (idTentativa) {
-                    return questionarioModel.registrarRespostas(idTentativa, ids)
-                        .then(function () {
-                            res.json({ idTentativa: idTentativa });
-                        })
-                        .catch(function (erro) {
-                            return questionarioModel.apagarTentativa(idTentativa).then(function () {
-                                throw erro;
-                            });
-                        });
-                });
+            return questionarioModel.salvarTentativa(idUsuario, humor, artista, musica, ids)
+                .then(idTentativa => res.json({ idTentativa }));
         })
         .catch(function (erro) {
             if (erro.code == "ER_NO_REFERENCED_ROW_2") {

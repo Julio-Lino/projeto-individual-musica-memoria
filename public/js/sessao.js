@@ -1,6 +1,5 @@
-// sessão do usuário logado (Além do Som)
 
-// use nas páginas que só podem ser vistas por quem está logado
+
 function validarSessao() {
     var email = sessionStorage.EMAIL_USUARIO;
     var nome = sessionStorage.NOME_USUARIO;
@@ -9,14 +8,18 @@ function validarSessao() {
 
     if (email != null && nome != null) {
         if (b_usuario != null) {
-            b_usuario.innerHTML = nome;
+            b_usuario.textContent = nome;
         }
     } else {
         window.location = "/login.html";
     }
 }
 
-function limparSessao() {
+async function limparSessao() {
+    try {
+        const resposta = await fetch("/usuarios/sair", { method: "POST" });
+        if (!resposta.ok) throw new Error();
+    } catch { alert("Não foi possível encerrar a sessão. Tente novamente."); return; }
     sessionStorage.clear();
     window.location = "/login.html";
 }

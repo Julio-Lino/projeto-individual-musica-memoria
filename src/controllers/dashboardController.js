@@ -1,14 +1,13 @@
 var dashboardModel = require("../models/dashboardModel");
 
 function responderErro(res, erro) {
-    console.log("\nHouve um erro ao buscar os dados da dashboard! Erro: ", erro.sqlMessage || erro);
+    console.log("\nHouve um erro ao buscar os dados da dashboard! Erro: ", erro.code || erro.name);
     if (erro.code == "ER_NO_SUCH_TABLE") {
-        res.status(500).send("As tabelas do questionário ainda não existem no banco. Rode o arquivo src/database/script-questionario.sql no MySQL Workbench e tente de novo.");
+        res.status(500).send("As tabelas do questionário ainda não existem no banco.");
         return;
     }
     res.status(500).send("Houve um erro ao buscar os dados da dashboard.");
 }
-
 
 function sentimentosMaisPublicados(req, res) {
     dashboardModel.sentimentosMaisPublicados()
@@ -22,7 +21,6 @@ function artistasMaisLembrados(req, res) {
         .catch(function (erro) { responderErro(res, erro); });
 }
 
-// GET /dashboard/comunidade
 function comunidade(req, res) {
     Promise.all([
         dashboardModel.humorDaComunidade(),
@@ -31,9 +29,9 @@ function comunidade(req, res) {
         dashboardModel.musicasCitadas()
     ])
         .then(function (r) {
-            // quantas pessoas têm cada sentimento como principal
+
             var principais = dashboardModel.principalPorPessoa(r[1]);
-            var contagem = {};
+            var contagem = Object.create(null);
 
             for (var idUsuario in principais) {
                 var nome = principais[idUsuario];
@@ -59,7 +57,6 @@ function comunidade(req, res) {
         .catch(function (erro) { responderErro(res, erro); });
 }
 
-// GET /dashboard/pessoal/:idUsuario
 function pessoal(req, res) {
     var idUsuario = req.params.idUsuario;
 
@@ -70,7 +67,7 @@ function pessoal(req, res) {
 
     dashboardModel.ultimaTentativa(idUsuario)
         .then(function (tentativa) {
-            // quem nunca respondeu o questionário ainda não tem dashboard
+
             if (tentativa == null) {
                 res.json({ respondeu: false });
                 return;
@@ -83,9 +80,9 @@ function pessoal(req, res) {
             ]).then(function (r) {
                 var sentimentos = r[0];
                 var principais = dashboardModel.principalPorPessoa(r[1]);
+                if (!sentimentos.length) return res.json({ respondeu: false });
                 var meu = sentimentos[0].sentimento;
 
-                // quantas OUTRAS pessoas têm o mesmo sentimento principal
                 var pessoasIgual = 0;
                 for (var id in principais) {
                     if (id != idUsuario && principais[id] == meu) {

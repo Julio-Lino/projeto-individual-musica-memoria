@@ -1,24 +1,29 @@
-var database = require("../database/config");
-
-function autenticar(email, senha) {
-    var instrucaoSql = `
-    SELECT id, nome, email
-    FROM usuario
-    WHERE email = '${email}'
-    AND senha = SHA1('${senha}');
-`;
-    return database.executar(instrucaoSql, [email, senha]);
+const database = require('../database/config');
+const { randomBytes, scrypt, timingSafeEqual, createHash } = require('node:crypto');
+const { promisify } = require('node:util');
+const derive = promisify(scrypt);
+const options = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
+async function hash(senha) {
+    const salt = randomBytes(16).toString('hex');
+    const key = await derive(senha, salt, 64, options);
+    return `scrypt$${salt}$${key.toString('hex')}`;
 }
-
-function cadastrar(nome, email, senha) {
-    var instrucaoSql = `
-    INSERT INTO usuario (nome, email, senha)
-    VALUES ('${nome}', '${email}', SHA1('${senha}'));
-`;
-    return database.executar(instrucaoSql, [nome, email, senha]);
+async function autenticar(email, senha) {
+    const rows = await database.executar('SELECT id, nome, email, senha FROM usuario WHERE email = ? LIMIT 1', [email]);
+    const user = rows[0];
+    if (!user) { await derive(senha, '00000000000000000000000000000000', 64, options); return []; }
+    const stored = user.senha;
+    let valid = false;
+    if (/^scrypt\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(stored)) {
+        const [, salt, key] = stored.split('$');
+        valid = timingSafeEqual(await derive(senha, salt, 64, options), Buffer.from(key, 'hex'));
+    } else if (/^[a-f0-9]{40}$/i.test(stored)) {
+        valid = timingSafeEqual(createHash('sha1').update(senha).digest(), Buffer.from(stored, 'hex'));
+        if (valid) await database.executar('UPDATE usuario SET senha = ? WHERE id = ? AND senha = ?', [await hash(senha), user.id, stored]);
+    }
+    return valid ? [{ id: user.id, nome: user.nome, email: user.email }] : [];
 }
-
-module.exports = {
-    autenticar,
-    cadastrar
-};
+async function cadastrar(nome, email, senha) {
+    return database.executar('INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?)', [nome, email, await hash(senha)]);
+}
+module.exports = { autenticar, cadastrar };

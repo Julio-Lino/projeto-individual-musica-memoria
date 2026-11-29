@@ -1,6 +1,5 @@
 var database = require("../database/config");
 
-// devolve as perguntas já com as alternativas (sem mostrar o sentimento de cada uma)
 function listarPerguntas() {
     var instrucaoSql = `
         SELECT p.id AS idPergunta, p.numero, p.texto,
@@ -42,13 +41,12 @@ function contarPerguntas() {
     });
 }
 
-// quantas das alternativas existem e em quantas perguntas diferentes elas estão
 function conferirAlternativas(ids) {
     var instrucaoSql = `
         SELECT COUNT(*) AS encontradas, COUNT(DISTINCT fk_pergunta) AS perguntas
-        FROM alternativa WHERE id IN (?);
+        FROM alternativa WHERE id IN (${ids.map(() => "?").join(",")});
     `;
-    return database.executar(instrucaoSql, [ids]).then(function (linhas) {
+    return database.executar(instrucaoSql, ids).then(function (linhas) {
         return {
             encontradas: Number(linhas[0].encontradas),
             perguntas: Number(linhas[0].perguntas)
@@ -56,35 +54,13 @@ function conferirAlternativas(ids) {
     });
 }
 
-function criarTentativa(idUsuario, humor, artista, musica) {
-    var instrucaoSql = `
-        INSERT INTO tentativa (fk_usuario, humor, artista, musica) VALUES (?, ?, ?, ?);
-    `;
-    return database.executar(instrucaoSql, [idUsuario, humor, artista, musica]).then(function (resultado) {
+function salvarTentativa(idUsuario, humor, artista, musica, idsAlternativas) {
+    return database.transacao(async executar => {
+        const resultado = await executar('INSERT INTO tentativa (fk_usuario, humor, artista, musica) VALUES (?, ?, ?, ?)', [idUsuario, humor, artista, musica]);
+        const valores = idsAlternativas.flatMap(id => [resultado.insertId, id]);
+        const marcadores = idsAlternativas.map(() => '(?, ?)').join(',');
+        await executar('INSERT INTO resposta (fk_tentativa, fk_alternativa) VALUES ' + marcadores, valores);
         return resultado.insertId;
     });
 }
-
-function registrarRespostas(idTentativa, idsAlternativas) {
-    var linhas = [];
-    for (var i = 0; i < idsAlternativas.length; i++) {
-        linhas.push([idTentativa, idsAlternativas[i]]);
-    }
-
-    var instrucaoSql = "INSERT INTO resposta (fk_tentativa, fk_alternativa) VALUES ?;";
-    return database.executar(instrucaoSql, [linhas]);
-}
-
-// se der erro ao salvar as respostas, a tentativa não pode ficar pela metade
-function apagarTentativa(idTentativa) {
-    return database.executar("DELETE FROM tentativa WHERE id = ?;", [idTentativa]);
-}
-
-module.exports = {
-    listarPerguntas,
-    contarPerguntas,
-    conferirAlternativas,
-    criarTentativa,
-    registrarRespostas,
-    apagarTentativa
-};
+module.exports = { listarPerguntas, contarPerguntas, conferirAlternativas, salvarTentativa };

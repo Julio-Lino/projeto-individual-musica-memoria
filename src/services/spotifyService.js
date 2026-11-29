@@ -1,21 +1,15 @@
-// Conversa com a API do Spotify. Só o servidor fala com o Spotify:
-// a chave secreta (SPOTIFY_CLIENT_SECRET) nunca vai para o navegador.
-// Usa o fluxo "Client Credentials": não precisa de login do usuário,
-// serve para buscar músicas, capas e fotos de artistas.
-// Precisa de Node 18 ou mais novo (usa o fetch que já vem no Node).
+
 
 var URL_TOKEN = "https://accounts.spotify.com/api/token";
 var URL_API = "https://api.spotify.com/v1";
 
-// se o Spotify demorar mais que isso, desistimos (o site não pode ficar travado esperando)
 var TEMPO_LIMITE_MS = 5000;
 
 var token = null;
 var tokenExpiraEm = 0;
 
-// guarda o que já foi buscado, para não chamar o Spotify toda vez que a Home abre
-var cacheMusicas = {};
-var cacheArtistas = {};
+var cacheMusicas = Object.create(null);
+var cacheArtistas = Object.create(null);
 
 function obterToken() {
     if (token != null && Date.now() < tokenExpiraEm) {
@@ -54,7 +48,7 @@ function obterToken() {
         })
         .then(function (json) {
             token = json.access_token;
-            // renova 1 minuto antes de vencer
+
             tokenExpiraEm = Date.now() + (json.expires_in - 60) * 1000;
             return token;
         });
@@ -70,7 +64,7 @@ function chamar(caminho) {
         })
         .then(function (resposta) {
             if (!resposta.ok) {
-                // mostra no terminal o que o Spotify respondeu, para descobrir o motivo
+
                 return resposta.text().then(function (corpo) {
                     console.log("\nO Spotify respondeu " + resposta.status + " em " + caminho + ": " + corpo.slice(0, 200));
                     throw new Error("SPOTIFY_ERRO_" + resposta.status);
@@ -80,7 +74,6 @@ function chamar(caminho) {
         });
 }
 
-// o Spotify devolve várias capas (grande, média, pequena); pegamos a média
 function escolherCapa(track) {
     var imagens = (track.album && track.album.images) ? track.album.images : [];
     if (imagens.length == 0) {
@@ -103,7 +96,6 @@ function formatarMusica(track) {
     };
 }
 
-// BUSCA (tela de publicar): devolve até 8 músicas com capa
 function buscar(texto) {
     var caminho = "/search?type=track&limit=8&q=" + encodeURIComponent(texto);
 
@@ -132,11 +124,12 @@ function buscarFotoArtista(idArtista) {
         .then(function (artista) {
             var imagens = artista.images || [];
             var foto = imagens.length > 0 ? (imagens[1] || imagens[0]).url : null;
+            if (Object.keys(cacheArtistas).length >= 1000) cacheArtistas = Object.create(null);
             cacheArtistas[idArtista] = foto;
             return foto;
         })
         .catch(function () {
-            // se o Spotify não devolver a foto, o site usa a capa da música
+
             return null;
         });
 }
@@ -151,21 +144,21 @@ function buscarUma(idSpotify) {
             var musica = formatarMusica(track);
             return buscarFotoArtista(musica.idArtista).then(function (foto) {
                 musica.fotoArtista = foto;
+                if (Object.keys(cacheMusicas).length >= 1000) cacheMusicas = Object.create(null);
                 cacheMusicas[idSpotify] = musica;
                 return musica;
             });
         })
         .catch(function (erro) {
-            // chaves erradas/ausentes precisam chegar ao controller
+
             if (erro.message == "SPOTIFY_NAO_CONFIGURADO" || erro.message == "SPOTIFY_CHAVES_INVALIDAS" || erro.message == "SPOTIFY_ERRO_403") {
                 throw erro;
             }
-            // uma música que falhou não derruba as outras
+
             return null;
         });
 }
 
-// INFO DE VÁRIAS MÚSICAS (Home): capa, nome, artista e foto do artista
 function buscarVarias(ids) {
     var promessas = [];
 

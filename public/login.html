@@ -216,7 +216,7 @@
 </body>
 
 <script>
-    // mostra ou esconde a senha
+
     function verSenha() {
         if (ipt_senha.type === 'password') {
             ipt_senha.type = 'text';
@@ -239,7 +239,6 @@
             div_msg.style.color = '#22c55e';
             div_msg.innerHTML = 'Entrando...';
 
-            // envia e-mail e senha para a API (rota /usuarios/autenticar)
             fetch('/usuarios/autenticar', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -261,7 +260,7 @@
                 } else {
                     resposta.text().then(function (texto) {
                         div_msg.style.color = '#f87171';
-                        div_msg.innerHTML = texto;
+                        div_msg.textContent = texto;
                     });
                 }
             }).catch(function () {

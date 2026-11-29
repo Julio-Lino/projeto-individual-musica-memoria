@@ -1,8 +1,5 @@
 var database = require("../database/config");
 
-// ---------- usados pela HOME (vêm das histórias do fórum) ----------
-
-// todos os sentimentos aparecem, mesmo os que ainda têm 0 histórias
 function sentimentosMaisPublicados() {
     var instrucaoSql = `
         SELECT s.nome AS sentimento, COUNT(h.id) AS total
@@ -26,12 +23,8 @@ function artistasMaisLembrados() {
     return database.executar(instrucaoSql);
 }
 
-// ---------- DASHBOARD (vêm do questionário) ----------
-// Em tudo abaixo conta só a ÚLTIMA tentativa de cada pessoa.
-
 var ultimasTentativas = "(SELECT MAX(id) FROM tentativa GROUP BY fk_usuario)";
 
-// a última tentativa de uma pessoa (ou null se nunca respondeu)
 function ultimaTentativa(idUsuario) {
     var instrucaoSql = `
         SELECT id, humor, artista, musica, dtResposta
@@ -42,8 +35,6 @@ function ultimaTentativa(idUsuario) {
     });
 }
 
-// pontos de cada sentimento em uma tentativa
-// (empate: vence o sentimento que apareceu primeiro nas perguntas)
 function sentimentosDaTentativa(idTentativa) {
     var instrucaoSql = `
         SELECT s.nome AS sentimento, COUNT(*) AS total
@@ -58,7 +49,6 @@ function sentimentosDaTentativa(idTentativa) {
     return database.executar(instrucaoSql, [idTentativa]);
 }
 
-// pontos por sentimento de TODAS as pessoas (última tentativa de cada uma)
 function pontosPorPessoa() {
     var instrucaoSql = `
         SELECT t.fk_usuario AS idUsuario, s.nome AS sentimento,
@@ -106,8 +96,6 @@ function musicasCitadas() {
     return database.executar(instrucaoSql);
 }
 
-// descobre o sentimento principal de cada pessoa: { idUsuario: "Nostalgia", ... }
-// (mais pontos; empate: o que apareceu primeiro nas perguntas)
 function principalPorPessoa(linhas) {
     var melhores = {};
 

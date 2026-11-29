@@ -237,7 +237,6 @@
 <script src="js/main.js"></script>
 <script>
 
-    // só entra quem está logado (se não estiver, vai para o login)
     validarSessao();
     montarMenu();
 
@@ -264,7 +263,7 @@
 
     function mostrarMensagem(texto, cor) {
         div_msg.style.color = cor;
-        div_msg.innerHTML = texto;
+        div_msg.textContent = texto;
     }
 
     function buscar() {
@@ -336,7 +335,6 @@
         ipt_busca.focus();
     }
 
-    // alterna entre buscar no Spotify e digitar manualmente
     function trocarModo() {
         modoManual = !modoManual;
 
@@ -355,7 +353,6 @@
         let idSentimento = sel_sentimento.value;
         let relato = ipt_relato.value.trim();
 
-        // modo manual: usa o que foi digitado (sem idSpotify); modo busca: usa a música escolhida
         let musica = musicaEscolhida;
         if (modoManual) {
             let nomeManual = ipt_musica_manual.value.trim();

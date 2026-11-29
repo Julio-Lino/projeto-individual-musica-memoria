@@ -59,7 +59,7 @@
 
             <section id="aba_pessoal">
 
-                <!-- quem ainda não respondeu o questionário -->
+                
                 <div class="card" id="p_vazio" style="display: none">
                     <h3>Sua dashboard ainda está vazia</h3>
                     <p class="sub" style="margin-bottom: 18px">Ela é montada com as suas respostas do questionário. Leva menos de 2 minutos.</p>
@@ -153,7 +153,6 @@
 <script src="js/main.js"></script>
 <script>
 
-    // só entra quem está logado (se não estiver, vai para o login)
     validarSessao();
 
     let idUsuario = sessionStorage.ID_USUARIO;
@@ -163,7 +162,6 @@
     let nomesSentimentos = ['Saudade', 'Alegria', 'Amor', 'Esperança', 'Nostalgia', 'Conforto', 'Tristeza', 'Energia'];
     let coresSentimentos = ['#bf4045', '#bd6900', '#a32d75', '#248a47', '#325eb5', '#008a8f', '#634585', '#758a00'];
 
-    // o título do topo é só uma regra: vem do sentimento com mais pontos no questionário
     let adjetivos = {
         'Saudade': 'O Saudoso',
         'Alegria': 'O Alegre',
@@ -191,7 +189,7 @@
     function pegar(url) {
         return fetch(url).then(function (resposta) {
             if (!resposta.ok) {
-                // o servidor manda uma mensagem explicando o problema
+
                 return resposta.text().then(function (texto) {
                     let erro = new Error(texto);
                     erro.doServidor = true;
@@ -213,14 +211,12 @@
         btn_pessoal.classList.toggle('on', nome == 'pessoal');
         btn_comunidade.classList.toggle('on', nome == 'comunidade');
 
-        // a comunidade só é carregada na primeira vez que a aba é aberta
         if (nome == 'comunidade' && !comunidadeCarregada) {
             comunidadeCarregada = true;
             carregarComunidade();
         }
     }
 
-    // rosca de sentimentos + legenda com porcentagem
     function desenharRosca(chave, idCanvas, legenda, lista) {
         let itens = [];
         let soma = 0;
@@ -289,7 +285,7 @@
     }
 
     function desenharPessoal(d) {
-        // quem ainda não respondeu vê só o convite para responder
+
         if (!d.respondeu) {
             p_vazio.style.display = 'block';
             p_conteudo.style.display = 'none';
@@ -304,7 +300,6 @@
             soma += Number(d.sentimentos[i].total);
         }
 
-        // topo
         let principal = d.sentimentos[0];
 
         p_titulo.innerHTML = adjetivos[principal.sentimento] || escapar(principal.sentimento);
@@ -313,10 +308,8 @@
         p_percentual.innerHTML = Math.round((Number(principal.total) / soma) * 100) + '%';
         p_pessoas.innerHTML = d.pessoasIgual;
 
-        // rosca
         desenharRosca('pessoal', 'rosca_pessoal', legenda_pessoal, d.sentimentos);
 
-        // artista e música que marcaram
         p_data.innerHTML = 'Respondido em ' + new Date(d.tentativa.dtResposta).toLocaleDateString('pt-BR');
 
         p_marcou.innerHTML = `
@@ -329,7 +322,6 @@
                 <div><small>Música</small><b>${escapar(d.tentativa.musica)}</b></div>
             </div>`;
 
-        // comunidade
         p_comunidade_num.innerHTML = d.pessoasIgual;
 
         let texto = '';

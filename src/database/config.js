@@ -1,44 +1,32 @@
-var mysql = require("mysql2");
-
-// CONEXÃO DO BANCO MYSQL SERVER
-var mySqlConfig = {
+const mysql = require('mysql2/promise');
+const pool = mysql.createPool({
     host: process.env.DB_HOST,
     database: process.env.DB_DATABASE,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT
-};
-
-// executar(instrucao)            -> SQL pronto
-// executar(instrucao, valores)   -> SQL com "?" e um array de valores (evita SQL injection)
-function executar(instrucao, valores) {
-
-    if (process.env.AMBIENTE_PROCESSO !== "producao" && process.env.AMBIENTE_PROCESSO !== "desenvolvimento") {
-        console.log("\nO AMBIENTE (produção OU desenvolvimento) NÃO FOI DEFINIDO EM .env OU .env.dev OU app.js\n");
-        return Promise.reject("AMBIENTE NÃO CONFIGURADO EM .env");
-    }
-
-    return new Promise(function (resolve, reject) {
-        var conexao = mysql.createConnection(mySqlConfig);
-
-        conexao.connect(function (erroConexao) {
-            if (erroConexao) {
-                reject(erroConexao);
-                return;
-            }
-
-            conexao.query(instrucao, valores, function (erro, resultados) {
-                conexao.end();
-                if (erro) {
-                    reject(erro);
-                    return;
-                }
-                resolve(resultados);
-            });
-        });
-    });
+    port: Number(process.env.DB_PORT || 3306),
+    connectionLimit: 10,
+    queueLimit: 50,
+    multipleStatements: false,
+    charset: 'utf8mb4'
+});
+async function executar(instrucao, valores = []) {
+    const [resultado] = await pool.execute(instrucao, valores);
+    return resultado;
 }
-
-module.exports = {
-    executar
-};
+async function transacao(operacao) {
+    const conexao = await pool.getConnection();
+    try {
+        await conexao.beginTransaction();
+        const resultado = await operacao(async (sql, valores = []) => {
+            const [linhas] = await conexao.execute(sql, valores);
+            return linhas;
+        });
+        await conexao.commit();
+        return resultado;
+    } catch (erro) {
+        await conexao.rollback();
+        throw erro;
+    } finally { conexao.release(); }
+}
+module.exports = { executar, transacao };

@@ -1,429 +1,764 @@
-# 🎵 Além do Som
+<div align="center">
 
-> **Toda música guarda uma história.**
+# TrilhaSonora
 
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
-![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white)
-![Spotify](https://img.shields.io/badge/Spotify-Web%20API-1DB954?logo=spotify&logoColor=white)
+**Toda música guarda uma história.**
 
-O **Além do Som** é uma comunidade e um fórum para guardar memórias musicais. Cada pessoa escolhe uma música, conta qual sentimento ela desperta e qual lembrança carrega. Reunidas, essas histórias mostram o que a música faz com a gente e ajudam quem lê a perceber que não sente sozinho.
+Plataforma web de memórias musicais, autorreconhecimento emocional e visualização de dados.
 
-O projeto nasceu de duas observações: os aplicativos de música tratam cada canção como número, ranking e algoritmo, esquecendo o valor sentimental de cada faixa; e, mesmo hiperconectadas, muitas pessoas têm dificuldade de falar sobre o que sentem. Aqui, a música funciona como ponte entre quem compartilha as mesmas dores, alegrias e nostalgias.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-303030?style=flat-square&logo=express)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.4.7-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
+![Spotify](https://img.shields.io/badge/Spotify-Web_API-1DB954?style=flat-square&logo=spotify&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-Lubuntu-0068C8?style=flat-square&logo=linux&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)
 
-Projeto individual de **Pesquisa e Inovação** da **São Paulo Tech School** (Ciência da Computação, 1º semestre), sobre *como a música dá forma aos nossos sentimentos mais profundos e reabre as portas das nossas lembranças*.
+Projeto Individual de Pesquisa e Inovação · Ciência da Computação · SPTech · 2026
 
----
+</div>
 
-## 📑 Sumário
+## Sumário
 
-1. [Funcionalidades](#-funcionalidades)
-2. [Telas](#-telas)
-3. [Arquitetura](#-arquitetura)
-4. [Tecnologias](#-tecnologias)
-5. [Estrutura de pastas](#-estrutura-de-pastas)
-6. [Banco de dados](#-banco-de-dados)
-7. [Como executar](#-como-executar)
-8. [Configurando o Spotify](#-configurando-o-spotify)
-9. [Documentação da API](#-documentação-da-api)
-10. [Questionário e dashboard](#-questionário-e-dashboard)
-11. [Segurança](#-segurança)
-12. [Solução de problemas](#-solução-de-problemas)
-13. [Identidade visual](#-identidade-visual)
-14. [Conceitos aplicados](#-conceitos-aplicados)
-15. [Status e próximos passos](#-status-e-próximos-passos)
-16. [Limitações conhecidas](#-limitações-conhecidas)
-17. [Direitos de imagem](#-direitos-de-imagem)
-18. [Autoria e licença](#-autoria-e-licença)
+- [Visão geral](#visão-geral)
+- [Funcionalidades](#funcionalidades)
+- [Stack tecnológica](#stack-tecnológica)
+- [Arquitetura técnica](#arquitetura-técnica)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Modelagem de dados](#modelagem-de-dados)
+- [Questionário e indicadores](#questionário-e-indicadores)
+- [Documentação da API](#documentação-da-api)
+- [Integração com Spotify](#integração-com-spotify)
+- [Segurança](#segurança)
+- [Instalação e execução](#instalação-e-execução)
+- [Infraestrutura virtualizada](#infraestrutura-virtualizada)
+- [Validação e diagnóstico](#validação-e-diagnóstico)
+- [Identidade visual](#identidade-visual)
+- [Limitações e evolução](#limitações-e-evolução)
+- [Autoria e licença](#autoria-e-licença)
 
----
+## Visão geral
 
-## ✨ Funcionalidades
+O **TrilhaSonora** é uma aplicação full stack desenvolvida para investigar a relação entre música, sentimentos e memória afetiva. A plataforma permite registrar experiências associadas a músicas, compartilhar relatos com uma comunidade e visualizar indicadores construídos a partir de um questionário emocional.
 
-- **Home acolhedora:** abertura com um vinil, o texto **Sobre o projeto** (o porquê da plataforma), histórias em destaque, navegação por sentimento, o que a comunidade está sentindo e o **Sobre mim**, uma carta do autor.
-- **Cadastro e login** de usuários, com validação das senhas e sessão autenticada no servidor.
-- **Publicar uma música** com o sentimento que ela desperta e a lembrança que carrega. A música é buscada na **API do Spotify**, com capa e player.
-- **Comunidade pública:** qualquer pessoa vê todas as músicas e lembranças, filtra por sentimento e ouve cada música no player embutido.
-- **Oito sentimentos:** Saudade, Alegria, Amor, Esperança, Nostalgia, Conforto, Tristeza e Energia.
-- **Questionário** de uma pergunta por vez, no estilo de um quiz, em que cada alternativa soma pontos para um sentimento.
-- **Dashboard** com duas abas, montadas a partir do questionário:
-  - **Pessoal:** sentimento principal, humor, artista e música que marcaram a pessoa e quantas pessoas sentem o mesmo.
-  - **Comunidade:** sentimento predominante, humor médio e os artistas e músicas mais citados.
-- **Perfil** com os dados da conta e a lista **Minhas músicas**, onde é possível remover o que foi publicado.
-- **Menu por login:** quem não está logado vê só *Comunidade* e *Entrar*. Depois do login aparecem *Publicar, Questionário, Dashboard, Perfil* e *Sair*.
-- **Resistente a falhas:** se o Spotify ficar indisponível, o site continua funcionando, só sem as capas.
+O projeto nasceu da percepção de que plataformas musicais priorizam reprodução, popularidade e recomendações, enquanto o significado afetivo de uma música raramente é explorado. A proposta é utilizar a tecnologia como instrumento de autorreconhecimento, reflexão e conexão entre pessoas.
 
----
+O sistema não realiza diagnóstico psicológico nem inferência clínica. Os resultados são descritivos, determinados por respostas fornecidas pelo próprio usuário e por regras explícitas de pontuação.
 
-## 🖥️ Telas
+## Funcionalidades
 
-| Tela | Arquivo | Acesso | O que faz |
-|---|---|---|---|
-| **Home** | `index.html` | Pública | Apresenta o projeto (Sobre o projeto e Sobre mim), mostra histórias recentes, destaque com player, sentimentos, ranking e artistas lembrados. Os dados vêm do banco. |
-| **Login** | `login.html` | Pública | E-mail e senha, com validações e mensagens de erro vindas da API. |
-| **Cadastro** | `cadastro.html` | Pública | Nome, e-mail, senha (mínimo de 8 caracteres, com letra e número) e confirmação. |
-| **Comunidade** | `comunidade.html` | Pública | Todas as músicas e lembranças, com filtro por sentimento, player embutido e paginação de 12 em 12. |
-| **Publicar** | `publicar.html` | Logado | Busca a música no Spotify, escolhe o sentimento e conta a memória. |
-| **Questionário** | `questionario.html` | Logado | 9 telas: 6 perguntas de escolha, o humor de 1 a 5 e 2 campos de texto. |
-| **Dashboard** | `dashboard.html` | Logado | Abas *Pessoal* e *Comunidade*, com roscas e rankings (Chart.js). |
-| **Perfil** | `perfil.html` | Logado | Dados da conta, atalhos e a lista *Minhas músicas*, com botão **Remover**. |
+| Módulo | Implementação |
+|---|---|
+| Home | Apresentação institucional, histórias, sentimentos e artistas lembrados |
+| Cadastro e login | Validação de entradas, hash de senha e sessão autenticada no servidor |
+| Comunidade | Listagem pública de relatos, filtro por sentimento e reprodução incorporada quando disponível |
+| Publicação | Associação de música, artista, sentimento e relato; pesquisa Spotify ou entrada manual |
+| Perfil | Identificação do usuário e gerenciamento das próprias histórias |
+| Questionário | Seis questões emocionais, nota de humor, artista e música marcantes |
+| Dashboard pessoal | Distribuição de sentimentos, sentimento predominante, humor e afinidade com outros participantes |
+| Dashboard coletiva | Contagem de participantes, humor médio, distribuição dos sentimentos principais e rankings |
 
-> 📷 **Foto do autor:** a seção *Sobre mim* da Home procura a imagem `public/assets/julio.jpg`. Enquanto ela não existir, aparece um monograma com as iniciais.
+| Interface | Arquivo | Acesso funcional |
+|---|---|---|
+| Home | `public/index.html` | Público |
+| Comunidade | `public/comunidade.html` | Público |
+| Login | `public/login.html` | Público |
+| Cadastro | `public/cadastro.html` | Público |
+| Publicação | `public/publicar.html` | Autenticado |
+| Perfil | `public/perfil.html` | Autenticado |
+| Questionário | `public/questionario.html` | Envio autenticado |
+| Dashboard | `public/dashboard.html` | Dados autenticados |
 
----
+As páginas HTML são servidas estaticamente pelo Express. A autorização dos dados privados é aplicada nas rotas da API, não apenas na navegação da interface.
 
-## 🏗️ Arquitetura
+## Stack tecnológica
 
-O back-end segue a organização **rota → controller → model**, e só o servidor conversa com o banco e com o Spotify.
+| Tecnologia | Aplicação técnica |
+|---|---|
+| HTML5 | Estrutura das páginas e formulários |
+| CSS3 | Layout responsivo, componentes, estados visuais e tema escuro |
+| JavaScript (Vanilla) | DOM, eventos, validações, vetores, laços, Fetch API e transformação de dados |
+| Node.js | Runtime do backend e recursos nativos de criptografia |
+| Express 4 | Servidor HTTP, roteamento, middleware e arquivos estáticos |
+| WebDataViz | Base acadêmica adaptada para organizar API, controllers, models e acesso ao banco |
+| mysql2/promise | Driver MySQL assíncrono, pool, prepared statements e transações |
+| MySQL 8 | Persistência relacional, integridade referencial, agregações e consultas SQL |
+| Chart.js 4.4.7 | Renderização de gráficos de rosca a partir dos resultados da API |
+| Spotify Web API | Busca de faixas e metadados de músicas/artistas |
+| dotenv | Carregamento da configuração por variáveis de ambiente |
+| node:crypto | Scrypt, geração de tokens aleatórios e comparação de hashes |
+| Lubuntu / UTM | Ambiente virtualizado para execução do serviço MySQL |
+| Git / GitHub | Versionamento e distribuição do código-fonte |
+
+## Arquitetura técnica
+
+A solução adota arquitetura cliente-servidor com frontend e API servidos pela mesma aplicação Express. O banco de dados pode ser executado em uma VM independente, comunicando-se com o backend via TCP/IP. A WebDataViz é a base da própria API Node.js/Express, não um serviço externo adicional.
 
 ```mermaid
 flowchart LR
-    N[Navegador<br/>HTML, CSS e JS] -->|fetch| R[Rotas<br/>Express]
-    R --> C[Controllers<br/>validação]
-    C --> M[Models<br/>SQL]
-    M --> B[(MySQL<br/>trilhasonora)]
-    C --> S[Service<br/>Spotify]
-    S -->|token + busca| API[API do Spotify]
+    U([Usuário]) <-->|Interação| F[Frontend HTML CSS JS]
+    F <-->|HTTP / JSON / Fetch| R
+    subgraph APP[Aplicação Node.js / Express - WebDataViz]
+        R[Routes] --> A[Middleware de autenticação]
+        A --> C[Controllers]
+        C --> M[Models]
+        M --> P[Pool mysql2]
+        C --> S[Spotify Service]
+    end
+    subgraph VM[VM Lubuntu - UTM]
+        D[(MySQL 3307)]
+    end
+    P <-->|TCP / SQL| D
+    S <-->|HTTPS / OAuth 2.0| SP[Spotify Web API]
 ```
+
+### Responsabilidades das camadas
 
 | Camada | Responsabilidade |
 |---|---|
-| **public/** | Telas e scripts do navegador. Montam a interface e chamam a API com `fetch`. |
-| **routes/** | Ligam cada endereço (`/historias/listar`, por exemplo) a uma função do controller. |
-| **controllers/** | Recebem a requisição, validam os dados e devolvem a resposta (JSON ou mensagem de erro). |
-| **models/** | Executam as consultas SQL, sempre parametrizadas. |
-| **services/** | Falam com serviços externos (Spotify), com cache em memória. |
-| **database/** | Conexão com o MySQL e scripts de criação das tabelas. |
+| Routes | Mapeamento de métodos HTTP e URLs para controllers; aplicação de middleware |
+| Middleware | Sessões, autenticação, autorização e limitação de requisições |
+| Controllers | Validação de dados, regras de entrada, coordenação de models e respostas HTTP |
+| Models | Consultas SQL, agregação e persistência de dados |
+| Database | Pool de conexões, prepared statements e transações |
+| Services | Comunicação com a API externa e cache de metadados |
+| Frontend | Interface, coleta de respostas e apresentação de indicadores |
 
----
+### Fluxo de publicação de um relato
 
-## 🛠️ Tecnologias
+```mermaid
+sequenceDiagram
+    participant U as Usuário
+    participant F as Frontend
+    participant A as API WebDataViz
+    participant D as MySQL
+    U->>F: Preenche música, sentimento e relato
+    F->>A: POST /historias/publicar/:idUsuario
+    A->>A: Valida sessão, proprietário e entrada
+    A->>D: INSERT musica / reutiliza ID existente
+    A->>D: INSERT historia
+    D-->>A: Resultado da gravação
+    A-->>F: JSON
+    F-->>U: Confirma publicação
+```
 
-| Tecnologia | Uso |
-|---|---|
-| **HTML5, CSS3 e JavaScript** | Telas, layout responsivo e interações (sem frameworks no front-end) |
-| **Node.js 18+** e **Express 4** | Servidor web e API |
-| **MySQL 8** e **mysql2** | Banco de dados |
-| **dotenv** | Variáveis de ambiente (`.env` e `.env.dev`) |
-| **cors** | Liberação de acesso à API |
-| **API Web do Spotify** | Busca de músicas, capas e fotos de artistas |
-| **Player embutido do Spotify** | Tocar as músicas dentro do site |
-| **Chart.js 4** | Gráficos da dashboard (carregado por CDN) |
-| **Google Fonts** | Inter (fonte de todo o site) |
-| **nodemon** | Reinicia o servidor ao salvar (`npm start`) |
-
----
-
-## 📁 Estrutura de pastas
+## Estrutura do repositório
 
 ```text
 projeto-individual-musica-memoria/
-├── app.js                        # inicia o servidor e registra as rotas
+├── app.js
+├── .env.example
+├── .gitignore
 ├── package.json
-├── .env / .env.dev               # variáveis de ambiente (NÃO enviar ao GitHub)
-├── public/                       # telas (servidas pelo Express)
-│   ├── index.html                # Home
+├── package-lock.json
+├── README.md
+├── LICENSE
+├── public/
+│   ├── index.html
 │   ├── login.html
 │   ├── cadastro.html
-│   ├── comunidade.html           # músicas e lembranças de todo mundo
+│   ├── comunidade.html
 │   ├── publicar.html
+│   ├── perfil.html
 │   ├── questionario.html
 │   ├── dashboard.html
-│   ├── perfil.html
+│   ├── assets/
 │   ├── css/
-│   │   ├── home.css              # base: Home, Comunidade e Publicar
-│   │   ├── inicio.css            # só da Home (vinil, ondas, carta do autor)
-│   │   └── dashboard.css         # Dashboard, Questionário e Perfil
-│   ├── js/
-│   │   ├── main.js               # funções compartilhadas (menu, escapar, Spotify)
-│   │   └── sessao.js             # proteção das páginas que exigem login
-│   └── assets/                   # imagens (inclua aqui julio.jpg)
+│   │   ├── home.css
+│   │   ├── inicio.css
+│   │   └── dashboard.css
+│   └── js/
+│       ├── main.js
+│       └── sessao.js
 └── src/
-    ├── database/
-    │   ├── config.js             # conexão com o MySQL
-    │   ├── script-tabelas.sql    # banco completo (apaga o fórum!)
-    │   └── script-tabelas.sql  # só as tabelas do questionário
-    ├── routes/                   # usuarios, historias, sentimentos,
-    │                             # spotify, questionario, dashboard
     ├── controllers/
+    ├── routes/
     ├── models/
-    └── services/
-        └── spotifyService.js     # token, busca, capas e cache
+    ├── middleware/
+    │   └── auth.js
+    ├── services/
+    │   └── spotifyService.js
+    └── database/
+        ├── config.js
+        └── script-tabelas.sql
 ```
 
----
+## Modelagem de dados
 
-## 🗄️ Banco de dados
-
-O banco se chama `trilhasonora` (nome técnico, mantido desde o início) e tem **8 tabelas**, em dois grupos: o **fórum** (histórias) e o **questionário**.
+O banco `trilhasonora` contém oito tabelas. O script de instalação cria as entidades, oito sentimentos, seis perguntas e 24 alternativas. Não cria contas de usuários fictícias ou reais.
 
 ```mermaid
 erDiagram
-    usuario ||--o{ historia : publica
-    musica ||--o{ historia : "lembrada em"
-    sentimento ||--o{ historia : classifica
-    usuario ||--o{ tentativa : responde
-    tentativa ||--|{ resposta : contem
-    pergunta ||--|{ alternativa : tem
-    alternativa ||--o{ resposta : "escolhida em"
-    sentimento ||--o{ alternativa : pontua
+    USUARIO ||--o{ HISTORIA : publica
+    USUARIO ||--o{ TENTATIVA : realiza
+    MUSICA ||--o{ HISTORIA : referencia
+    SENTIMENTO ||--o{ HISTORIA : classifica
+    SENTIMENTO ||--o{ ALTERNATIVA : pontua
+    PERGUNTA ||--o{ ALTERNATIVA : possui
+    TENTATIVA ||--o{ RESPOSTA : registra
+    ALTERNATIVA ||--o{ RESPOSTA : selecionada
+    USUARIO {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar senha
+        datetime dtCadastro
+    }
+    MUSICA {
+        int id PK
+        varchar nome
+        varchar artista
+        varchar idSpotify UK
+    }
+    SENTIMENTO {
+        int id PK
+        varchar nome UK
+    }
+    HISTORIA {
+        int id PK
+        text relato
+        datetime dtPublicacao
+        int fk_usuario FK
+        int fk_musica FK
+        int fk_sentimento FK
+    }
+    PERGUNTA {
+        int id PK
+        int numero UK
+        varchar texto
+    }
+    ALTERNATIVA {
+        int id PK
+        varchar texto
+        int fk_pergunta FK
+        int fk_sentimento FK
+    }
+    TENTATIVA {
+        int id PK
+        int fk_usuario FK
+        datetime dtResposta
+        tinyint humor
+        varchar artista
+        varchar musica
+    }
+    RESPOSTA {
+        int fk_tentativa PK, FK
+        int fk_alternativa PK, FK
+    }
 ```
 
-| Tabela | Guarda | Detalhes |
+### Dicionário de dados
+
+| Tabela | Campos e restrições relevantes |
+|---|---|
+| `usuario` | `id INT`, `nome VARCHAR(100)`, `email VARCHAR(100) UNIQUE`, `senha VARCHAR(255)`, `dtCadastro DATETIME` |
+| `sentimento` | `id INT`, `nome VARCHAR(30) UNIQUE` |
+| `musica` | `id INT`, `nome VARCHAR(100)`, `artista VARCHAR(100)`, `idSpotify VARCHAR(50) NULL UNIQUE`, chave única composta `(nome, artista)` |
+| `historia` | `id INT`, `relato TEXT`, `dtPublicacao DATETIME`, três FKs obrigatórias: usuário, música e sentimento |
+| `pergunta` | `id INT`, `numero INT UNIQUE`, `texto VARCHAR(200)` |
+| `alternativa` | `id INT`, `texto VARCHAR(150)`, FKs de pergunta e sentimento |
+| `tentativa` | `id INT`, FK de usuário, `dtResposta DATETIME`, `humor TINYINT CHECK (humor BETWEEN 1 AND 5)`, `artista` e `musica` como `VARCHAR(100)` |
+| `resposta` | Chave primária composta `(fk_tentativa, fk_alternativa)`; ambas são FKs |
+
+O relacionamento entre tentativas e alternativas é N:M e materializado por `resposta`. A aplicação valida que exista apenas uma alternativa por pergunta em cada envio; a chave composta, isoladamente, impede somente a repetição do mesmo par tentativa/alternativa.
+
+A exclusão de um usuário propaga-se às suas histórias e tentativas por `ON DELETE CASCADE`; a exclusão da tentativa propaga-se às respostas. Os demais relacionamentos mantêm as restrições referenciais padrão.
+
+A tabela `musica` mantém apenas identificação e metadados básicos. Capas e fotografias são consultadas externamente. A tabela `tentativa` registra artista e música como texto informado pelo participante, sem depender do catálogo Spotify.
+
+### Exemplo de consulta relacional
+
+```sql
+SELECT u.nome AS usuario,
+       m.nome AS musica,
+       m.artista,
+       s.nome AS sentimento,
+       h.dtPublicacao
+FROM historia h
+JOIN usuario u ON u.id = h.fk_usuario
+JOIN musica m ON m.id = h.fk_musica
+JOIN sentimento s ON s.id = h.fk_sentimento
+ORDER BY h.dtPublicacao DESC;
+```
+
+Para demonstrações públicas, utilize somente dados fictícios ou autorizados.
+
+## Questionário e indicadores
+
+### Coleta e persistência
+
+O questionário possui nove etapas na interface: seis perguntas de classificação emocional e três campos complementares (humor, artista e música). Cada alternativa das seis perguntas possui uma FK para `sentimento`. Os oito sentimentos iniciais são Saudade, Alegria, Amor, Esperança, Nostalgia, Conforto, Tristeza e Energia.
+
+O backend valida a quantidade de respostas, a existência das alternativas, a associação a perguntas distintas, a escala de humor e os limites dos textos. A persistência de `tentativa` e `resposta` ocorre dentro de uma transação: ou todas as operações são confirmadas, ou a gravação é revertida.
+
+### Algoritmo de classificação
+
+Cada alternativa selecionada representa um ponto para o sentimento associado. A distribuição pessoal é obtida com a seguinte consulta utilizada em `dashboardModel.js`:
+
+```sql
+SELECT s.nome AS sentimento, COUNT(*) AS total
+FROM resposta r
+JOIN alternativa a ON a.id = r.fk_alternativa
+JOIN pergunta p ON p.id = a.fk_pergunta
+JOIN sentimento s ON s.id = a.fk_sentimento
+WHERE r.fk_tentativa = ?
+GROUP BY s.id, s.nome
+ORDER BY total DESC, MIN(p.numero), s.nome;
+```
+
+O primeiro resultado é o sentimento predominante. Em empate, prevalece o sentimento associado à pergunta de menor número; a ordenação pessoal também utiliza o nome como critério final. O agrupamento comunitário compara total e primeira pergunta em JavaScript.
+
+Exemplo fictício:
+
+| Sentimento | Pontos | Proporção |
+|---|---:|---:|
+| Nostalgia | 3 | 50% |
+| Conforto | 2 | 33,3% |
+| Saudade | 1 | 16,7% |
+
+A fórmula é `percentual = (pontos do sentimento / total de respostas classificadas) × 100`. O frontend arredonda o indicador principal com `Math.round()`.
+
+### KPIs pessoais e coletivos
+
+| Indicador | Regra de cálculo | Fonte |
 |---|---|---|
-| `usuario` | Contas | `email` único; senha; data de cadastro |
-| `sentimento` | Os 8 sentimentos | Já cadastrados pelo script |
-| `musica` | Músicas | Única por nome + artista; `idSpotify` opcional e único |
-| `historia` | A lembrança de uma música | Aponta para usuário, música e sentimento |
-| `pergunta` | Perguntas do questionário | Ordenadas pelo campo `numero` |
-| `alternativa` | Opções de cada pergunta | Cada uma soma ponto para um sentimento |
-| `tentativa` | Cada vez que alguém responde | Humor (1 a 5), artista e música; vale a última de cada pessoa |
-| `resposta` | A alternativa escolhida em cada pergunta | Chave composta (tentativa + alternativa) |
+| Humor pessoal | Nota informada de 1 a 5, sem cálculo adicional | `tentativa.humor` |
+| Percentual predominante | Pontos do primeiro sentimento / soma dos pontos × 100 | `resposta`, `alternativa`, `pergunta`, `sentimento` |
+| Pessoas que sentem o mesmo | Número de outros participantes com o mesmo sentimento principal | Últimas tentativas dos participantes |
+| Participantes | Contagem das últimas tentativas | `COUNT(*)` |
+| Sentimento da comunidade | Sentimento principal mais frequente entre participantes | Agrupamento e ordenação no backend |
+| Humor médio | Média das notas, arredondada para uma casa decimal | `ROUND(AVG(humor), 1)` |
 
-**Scripts**
+A comunidade considera a tentativa com maior ID de cada usuário, evitando que respostas repetidas aumentem artificialmente sua participação:
 
-- `script-tabelas.sql` cria o banco completo. ⚠️ Para um banco novo, cria as tabelas do projeto; os comandos de recriação do questionário apagam suas respostas anteriores.
-- `script-tabelas.sql` cria **só** as tabelas do questionário, sem mexer no fórum. Use este se o banco já existe com histórias que você quer manter. É necessário que `usuario` e `sentimento` já existam.
+```sql
+SELECT MAX(id)
+FROM tentativa
+GROUP BY fk_usuario;
+```
 
----
+A média coletiva é calculada como soma das notas dividida pelo número de participantes. A distribuição coletiva conta **pessoas por sentimento principal**, enquanto a distribuição pessoal conta **alternativas por sentimento**. São métricas diferentes.
 
-## ▶️ Como executar
+O Spotify não alimenta os KPIs: todos os indicadores do questionário derivam dos dados persistidos no MySQL. Os rankings públicos da home, por sua vez, são obtidos a partir das histórias publicadas.
 
-**Pré-requisitos**
+## Documentação da API
 
-- [Node.js](https://nodejs.org) 18 ou mais novo
-- MySQL 8 e MySQL Workbench
-- Uma conta no Spotify (veja [Configurando o Spotify](#-configurando-o-spotify))
+Base URL local padrão: `http://localhost:3300`. As rotas utilizam JSON nas requisições com corpo e nas respostas de dados; mensagens de erro podem ser texto simples. Não há prefixo `/api` na implementação atual.
 
-**Passo a passo**
+### Endpoints
 
-1. Baixe ou clone o repositório e entre na pasta do projeto.
-2. Apenas para uma instalação nova, execute `src/database/script-tabelas.sql` no MySQL Workbench. Se já possui o banco, não execute esse script novamente.
-3. Crie no MySQL um usuário com acesso ao banco `trilhasonora`, ou use o que você já tem.
-4. Copie `.env.example` para `.env` e preencha suas credenciais (tabela abaixo).
-5. Instale as dependências e inicie o servidor:
+| Método | Rota | Acesso | Finalidade |
+|---|---|---|---|
+| GET | `/` | Público | Página inicial |
+| POST | `/usuarios/cadastrar` | Público, limitado | Cria conta |
+| POST | `/usuarios/autenticar` | Público, limitado | Autentica e cria sessão |
+| POST | `/usuarios/sair` | Público | Invalida sessão e limpa cookie |
+| GET | `/historias/listar` | Público | Lista relatos da comunidade |
+| GET | `/historias/listar/:idUsuario` | Proprietário | Lista relatos do usuário |
+| POST | `/historias/publicar/:idUsuario` | Proprietário | Publica relato |
+| PUT | `/historias/editar/:idHistoria` | Autor | Atualiza relato próprio |
+| DELETE | `/historias/deletar/:idHistoria/:idUsuario` | Autor | Exclui relato próprio |
+| GET | `/sentimentos/listar` | Público | Lista sentimentos |
+| GET | `/questionario/perguntas` | Público | Perguntas com alternativas |
+| POST | `/questionario/responder/:idUsuario` | Proprietário | Persiste tentativa e respostas |
+| GET | `/dashboard/sentimentos` | Público | Sentimentos das histórias |
+| GET | `/dashboard/artistas` | Público | Cinco artistas mais lembrados nas histórias |
+| GET | `/dashboard/pessoal/:idUsuario` | Proprietário | Indicadores pessoais |
+| GET | `/dashboard/comunidade` | Autenticado | Indicadores coletivos |
+| GET | `/spotify/buscar?q=...` | Autenticado, limitado | Pesquisa faixas |
+| GET | `/spotify/musicas?ids=...` | Público, limitado | Consulta metadados por IDs |
+
+### Cadastro e autenticação
+
+`POST /usuarios/cadastrar` — exemplo de corpo, exclusivamente para ambiente de teste:
+
+```json
+{
+  "nomeServer": "Usuario Demo",
+  "emailServer": "demo@example.com",
+  "senhaServer": "SenhaDemo123"
+}
+```
+
+Resposta de sucesso: HTTP 201, `{"sucesso": true}`. E-mail duplicado: HTTP 409.
+
+`POST /usuarios/autenticar` recebe `emailServer` e `senhaServer`. Em caso de sucesso, devolve `id`, `nome` e `email` e define o cookie `ts_session`. O hash não é retornado ao navegador.
+
+### Publicação e questionário
+
+Exemplo de corpo para publicação ou edição:
+
+```json
+{
+  "musicaServer": "Musica demonstrativa",
+  "artistaServer": "Artista demonstrativo",
+  "idSpotifyServer": null,
+  "relatoServer": "Uma lembranca ficticia associada a esta musica.",
+  "idSentimentoServer": 5
+}
+```
+
+O ID de sentimento deve existir no banco; `5` é apenas um exemplo do seed inicial. A publicação limita música e artista a 100 caracteres e relato a 2.000 caracteres. `idSpotifyServer` é opcional e, quando informado, deve conter 22 caracteres alfanuméricos.
+
+Exemplo de corpo para `POST /questionario/responder/:idUsuario`:
+
+```json
+{
+  "respostasServer": [1, 5, 9, 13, 17, 21],
+  "humorServer": 5,
+  "artistaServer": "Artista demonstrativo",
+  "musicaServer": "Musica demonstrativa"
+}
+```
+
+Os IDs são ilustrativos e correspondem a uma alternativa por pergunta no seed de uma instalação limpa. Consulte `/questionario/perguntas` para obter os IDs reais. A resposta de sucesso contém `idTentativa`.
+
+### Exemplo de resposta da dashboard pessoal
+
+```json
+{
+  "respondeu": true,
+  "tentativa": {
+    "id": 1,
+    "humor": 5,
+    "artista": "Artista demonstrativo",
+    "musica": "Musica demonstrativa",
+    "dtResposta": "2026-11-28T12:00:00.000Z"
+  },
+  "sentimentos": [
+    { "sentimento": "Nostalgia", "total": 3 },
+    { "sentimento": "Conforto", "total": 2 },
+    { "sentimento": "Saudade", "total": 1 }
+  ],
+  "pessoasIgual": 2,
+  "pessoas": 5,
+  "humorMedio": 4.2
+}
+```
+
+Sem tentativa válida, o endpoint retorna `{"respondeu": false}`. Os valores acima são fictícios, não métricas reais da plataforma.
+
+### Status HTTP
+
+| Status | Significado no projeto |
+|---|---|
+| 200 / 201 / 204 | Consulta ou operação bem-sucedida / cadastro / logout |
+| 400 | Dados inválidos |
+| 401 | Sessão ausente ou expirada |
+| 403 | Credenciais inválidas ou acesso não autorizado |
+| 404 | Usuário não encontrado em determinados fluxos |
+| 409 | E-mail duplicado |
+| 413 | Corpo HTTP acima do limite |
+| 429 | Limite de requisições excedido |
+| 500 | Falha interna |
+| 502 / 503 / 504 | Falha externa, configuração Spotify indisponível ou timeout |
+
+## Integração com Spotify
+
+A integração implementa o fluxo OAuth 2.0 **Client Credentials** no backend. Não solicita login Spotify do usuário nem acesso a seu histórico pessoal de reprodução.
+
+```mermaid
+sequenceDiagram
+    participant F as Frontend
+    participant B as Spotify Service
+    participant T as Spotify Accounts
+    participant S as Spotify Web API
+    F->>B: Consulta de música
+    opt Token ausente ou expirado
+        B->>T: POST /api/token - client_credentials
+        T-->>B: Access token + expires_in
+    end
+    B->>S: GET /v1/search ou metadados - Bearer token
+    S-->>B: JSON
+    B-->>F: Metadados formatados
+```
+
+O serviço utiliza timeout de 5 segundos por requisição externa, token em memória renovado antes da expiração, pesquisa de até oito faixas e cache de metadados em memória. A rota de consulta múltipla aceita até 20 IDs válidos distintos. As chaves permanecem em variáveis de ambiente do servidor.
+
+O cadastro manual de músicas permite utilizar as funcionalidades centrais sem depender da API externa. Capas, fotos e reprodução incorporada dependem da disponibilidade dos recursos Spotify e da configuração da conta/app. Consulte as condições atuais no [Spotify for Developers](https://developer.spotify.com/documentation/web-api).
+
+## Segurança
+
+### Hash de senhas
+
+A versão atual utiliza Scrypt assíncrono, disponível em `node:crypto`, com os parâmetros abaixo:
+
+| Parâmetro | Valor |
+|---|---|
+| N | 32768 |
+| r | 8 |
+| p | 3 |
+| Salt | 16 bytes aleatórios (armazenados em hexadecimal) |
+| Chave derivada | 64 bytes |
+| maxmem | 64 MiB |
+| Comparação | `timingSafeEqual` |
+
+Formato de armazenamento: `scrypt$<salt_hex>$<chave_hex>`. O salt em hexadecimal é utilizado como string na derivação, de forma consistente na criação e na verificação. Novas contas exigem senha de 8 a 256 caracteres com letra e número.
+
+Hashes legados SHA-1 de 40 caracteres hexadecimais são verificados somente para compatibilidade. Após login válido, o backend substitui o hash por Scrypt automaticamente. Senhas antigas em texto puro não são aceitas pelo mecanismo atual e precisam de uma estratégia de redefinição.
+
+### Sessão e autorização
+
+- Token opaco de 32 bytes gerado com `crypto.randomBytes`, transmitido no cookie `ts_session`.
+- Cookie `HttpOnly`, `SameSite=Strict`, `Path=/` e `Secure` configurável para HTTPS.
+- Sessões mantidas em `Map` no servidor, com validade fixa de oito horas e limpeza periódica.
+- Logout invalida o token no servidor e limpa o cookie.
+- `requireAuth` valida sessão; `owner` confere a correspondência entre o usuário autenticado e o ID solicitado.
+- Edição e exclusão de relatos também usam o proprietário como condição no SQL.
+- `sessionStorage` mantém dados de interface, não é fonte confiável de autorização.
+
+### Proteção HTTP e acesso ao banco
+
+| Controle | Implementação |
+|---|---|
+| SQL Injection | `pool.execute(sql, valores)` com placeholders `?` |
+| Conexões | Pool de 10 conexões, fila limitada a 50 e `multipleStatements: false` |
+| Consistência | Transações com commit, rollback e liberação de conexão |
+| Rate limiting geral | 600 requisições/minuto por IP |
+| Cadastro | 10 requisições/15 minutos por IP |
+| Login | 15 requisições/15 minutos por IP |
+| Spotify | 30 requisições/minuto por IP, por middleware de rota |
+| Corpo HTTP | Limite de 32 KiB |
+| Origem | Verificação de Origin e Sec-Fetch-Site em métodos de escrita |
+| Cabeçalhos | CSP, X-Frame-Options, nosniff, Referrer-Policy e Permissions-Policy |
+| Respostas privadas | Cache-Control: no-store nas rotas autenticadas |
+| Segredos | `.env` e `.env.*` excluídos do versionamento, exceto `.env.example` |
+
+A política CSP atual permite scripts e estilos inline para compatibilidade com o frontend existente. Isso reduz sua capacidade de mitigar XSS; a migração para arquivos externos e uma CSP mais restritiva é uma evolução prevista. Os controles descritos não equivalem a uma certificação de segurança ou auditoria completa.
+
+## Instalação e execução
+
+### Pré-requisitos
+
+- Git;
+- Node.js 22 ou superior (recomendação para execução; o projeto usa Fetch API nativa);
+- npm;
+- MySQL 8 com acesso administrativo para instalação inicial;
+- Navegador moderno;
+- UTM e Lubuntu, opcionais para reproduzir a infraestrutura virtualizada;
+- Credenciais Spotify, opcionais para consulta de metadados externos.
+
+### 1. Clonar e instalar
 
 ```bash
-npm install
+git clone https://github.com/Julio-Lino/projeto-individual-musica-memoria.git
+cd projeto-individual-musica-memoria
+npm ci
+```
+
+### 2. Inicializar o banco de dados
+
+Em uma instalação nova, importe o script usando um usuário administrativo do MySQL:
+
+```bash
+mysql -u root -p < src/database/script-tabelas.sql
+```
+
+Alternativamente, execute o script no MySQL Workbench conectado à instância desejada. O script não é idempotente: execute apenas em um banco novo. Se já possuir dados, faça backup e utilize migrações específicas; não recrie o banco indiscriminadamente.
+
+### 3. Criar usuário dedicado
+
+Exemplo para MySQL e Node.js na mesma máquina. Substitua a senha de exemplo antes de executar:
+
+```sql
+CREATE USER 'trilhasonora_app'@'localhost'
+IDENTIFIED BY 'SUBSTITUA_POR_UMA_SENHA_FORTE';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON trilhasonora.* TO 'trilhasonora_app'@'localhost';
+```
+
+Em uma VM, configure a origem do usuário MySQL para o endereço efetivo do host autorizado. Não conceda acesso administrativo global à aplicação.
+
+### 4. Configurar o ambiente
+
+```bash
+cp .env.example .env
+```
+
+Edite o arquivo local, mantendo-o fora do Git:
+
+```dotenv
+AMBIENTE_PROCESSO=producao
+DB_HOST=localhost
+DB_DATABASE=trilhasonora
+DB_USER=trilhasonora_app
+DB_PASSWORD=
+DB_PORT=3306
+APP_HOST=localhost
+APP_PORT=3300
+COOKIE_SECURE=false
+APP_ORIGIN=
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+```
+
+| Variável | Finalidade |
+|---|---|
+| `AMBIENTE_PROCESSO` | Seleção de `.env` ou `.env.dev`, via variável do processo antes de iniciar |
+| `DB_HOST` / `DB_PORT` | Host e porta do MySQL |
+| `DB_DATABASE` | Nome do schema |
+| `DB_USER` / `DB_PASSWORD` | Credenciais do usuário dedicado |
+| `APP_PORT` | Porta HTTP do Express |
+| `APP_HOST` | Host apresentado no log de inicialização; não restringe a interface de escuta |
+| `COOKIE_SECURE` | `true` quando houver HTTPS; `false` no HTTP local |
+| `APP_ORIGIN` | Origem HTTP(S) permitida para operações de escrita; vazia usa a origem inferida da requisição |
+| `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` | Credenciais do Spotify Web API |
+
+A seleção do arquivo dotenv ocorre antes de seu carregamento. Para desenvolvimento, copie o exemplo para `.env.dev` e inicie com `AMBIENTE_PROCESSO=desenvolvimento npm run dev` em macOS/Linux. No PowerShell, use `$env:AMBIENTE_PROCESSO='desenvolvimento'; npm run dev`.
+
+### 5. Executar a aplicação
+
+```bash
 npm start
 ```
 
-6. Abra no navegador o endereço que aparece no terminal. Com os valores de exemplo é `http://localhost:3300`.
+Abra **http://localhost:3300** ou a porta definida em `APP_PORT`. Para explorar a dashboard, crie uma conta de teste e responda ao questionário. O arquivo HTML sozinho não substitui o servidor Express.
 
-**Variáveis de ambiente**
+## Infraestrutura virtualizada
 
-Por padrão, o servidor usa `.env`. Para usar `.env.dev`, inicie com `AMBIENTE_PROCESSO=desenvolvimento npm start`. Para a VM, configure DB_HOST com o IP privado e DB_PORT=3307.
+O cenário acadêmico utiliza macOS como host e uma VM Lubuntu no UTM para o MySQL. A aplicação Node.js executa no host e acessa a instância virtual pela rede. O ambiente local pode utilizar MySQL na porta 3306; a VM foi configurada no cenário do projeto para a porta 3307.
 
-| Variável | Para que serve | Exemplo |
-|---|---|---|
-| `AMBIENTE_PROCESSO` | `desenvolvimento` ou `producao` | `producao` |
-| `DB_HOST` | Endereço do MySQL | `localhost` |
-| `DB_PORT` | Porta do MySQL | `3306` |
-| `DB_DATABASE` | Nome do banco | `trilhasonora` |
-| `DB_USER` | Usuário do MySQL | `trilhasonora` |
-| `DB_PASSWORD` | Senha do MySQL (use aspas se tiver caracteres especiais) | `'minha_senha'` |
-| `APP_HOST` | Endereço do servidor | `localhost` |
-| `APP_PORT` | Porta do servidor | `3300` |
-| `SPOTIFY_CLIENT_ID` | Chave pública do app do Spotify | `abc123...` |
-| `SPOTIFY_CLIENT_SECRET` | Chave **secreta** do app do Spotify | `xyz789...` |
+```mermaid
+flowchart LR
+    subgraph HOST[Host macOS]
+        F[Navegador] <-->|HTTP 3300| N[Node.js / Express]
+    end
+    subgraph VM[UTM / Lubuntu]
+        M[(MySQL 3307)]
+    end
+    N <-->|TCP rede virtual| M
+```
 
-> ⚠️ Nunca envie o `.env` nem o `.env.dev` ao GitHub (veja [Segurança](#-segurança)).
+Na VM, verifique o serviço e a escuta:
 
----
+```bash
+sudo systemctl status mysql
+sudo ss -lntp | grep 3307
+hostname -I
+```
 
-## 🎧 Configurando o Spotify
+No host, teste a conectividade substituindo `IP_DA_VM` pelo endereço privado atual:
 
-O Spotify é usado para **buscar músicas, capas e fotos de artistas**. Sem ele, o site funciona normalmente, só que sem as capas e sem a busca da tela de publicar.
+```bash
+nc -vz IP_DA_VM 3307
+mysql -h IP_DA_VM -P 3307 -u trilhasonora_app -p
+```
 
-1. Entre em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) e clique em **Create app**.
-2. Preencha o nome e uma descrição curta.
-3. Em **Redirect URI**, coloque `http://127.0.0.1:3300`. O campo é obrigatório, mas o projeto não usa o redirecionamento.
-4. Marque **Web API** e salve.
-5. Em **Settings**, copie o **Client ID** e o **Client secret** para o `.env`.
-6. Reinicie o servidor e teste em `http://localhost:3300/spotify/buscar?q=evidencias (após entrar na conta)`.
+Configure `DB_HOST` e `DB_PORT=3307` no arquivo de ambiente local. O MySQL deve escutar na interface privada apropriada e aceitar somente os hosts autorizados. A porta do banco não deve ser publicada na Internet. Restrinja o firewall à origem necessária e mantenha os endereços e credenciais específicos do ambiente fora da documentação pública.
 
-**Como funciona por baixo**
+## Validação e diagnóstico
 
-- O servidor pede ao Spotify um token pelo fluxo *Client Credentials* (sem login do usuário), guarda esse token e o renova antes de vencer.
-- No banco fica **só o `idSpotify`** de cada música. Capas e fotos vêm do Spotify na hora de mostrar e ficam em cache na memória.
-- Para tocar, o site usa o **player embutido** (iframe), que não precisa de chave.
+O projeto não possui uma suíte automatizada de testes declarada no `package.json`. Os procedimentos abaixo são verificações reproduzíveis, não uma afirmação de que foram executados neste ambiente.
 
-> ℹ️ Pelas regras do Spotify de 2026, apps em modo desenvolvimento podem exigir que a conta dona do app tenha o **Premium ativo**, e a busca devolve no máximo 10 resultados por consulta.
+### Verificações HTTP
 
----
+```bash
+curl -i http://localhost:3300/sentimentos/listar
+curl -i http://localhost:3300/questionario/perguntas
+curl -i http://localhost:3300/dashboard/pessoal/1
+```
 
-## 📡 Documentação da API
+Os dois primeiros devem retornar HTTP 200 em uma instalação inicializada; o terceiro deve retornar 401 sem sessão.
 
-Todas as rotas respondem em JSON. Erros voltam com o status HTTP apropriado e uma mensagem de texto explicando o problema.
+Para verificar autenticação, utilize uma conta de teste criada previamente e um arquivo de cookies temporário:
 
-### Usuários
+```bash
+curl -i -c cookies.txt -H 'Content-Type: application/json' \
+  -d '{"emailServer":"demo@example.com","senhaServer":"SenhaDemo123"}' \
+  http://localhost:3300/usuarios/autenticar
+```
 
-| Método | Rota | Corpo | O que faz |
-|---|---|---|---|
-| `POST` | `/usuarios/cadastrar` | `nomeServer`, `emailServer`, `senhaServer` | Cria a conta. E-mail repetido retorna `409`. |
-| `POST` | `/usuarios/autenticar` | `emailServer`, `senhaServer` | Faz o login e devolve `id`, `nome` e `email`. |
+Com o ID retornado, consulte a própria dashboard utilizando `curl -b cookies.txt http://localhost:3300/dashboard/pessoal/ID_DO_USUARIO`. Ao consultar um ID diferente, espere HTTP 403. Depois execute o logout e apague o arquivo temporário:
 
-### Histórias e sentimentos
+```bash
+curl -i -b cookies.txt -X POST http://localhost:3300/usuarios/sair
+rm -f cookies.txt
+```
 
-| Método | Rota | Corpo | O que faz |
-|---|---|---|---|
-| `GET` | `/sentimentos/listar` | — | Lista os 8 sentimentos. |
-| `GET` | `/historias/listar` | — | Todas as histórias, com música, sentimento, autor. |
-| `GET` | `/historias/listar/:idUsuario` | — | As histórias de uma pessoa. |
-| `POST` | `/historias/publicar/:idUsuario` | `musicaServer`, `artistaServer`, `idSpotifyServer` (opcional), `relatoServer`, `idSentimentoServer` | Publica. Encontra ou cria a música. |
-| `PUT` | `/historias/editar/:idHistoria` | `idUsuarioServer` e os campos de publicar | Edita (só o autor). |
-| `DELETE` | `/historias/deletar/:idHistoria/:idUsuario` | — | Remove (só o autor). |
+Não versione cookies, tokens ou dados reais usados nos testes.
 
-### Spotify
+### Roteiro de testes manuais
 
-| Método | Rota | O que faz |
-|---|---|---|
-| `GET` | `/spotify/buscar?q=texto` | Busca até 8 músicas, com capa. |
-| `GET` | `/spotify/musicas?ids=ID1,ID2` | Capa, artista e foto do artista (até 20 ids por chamada). |
-
-### Questionário e dashboard
-
-| Método | Rota | Corpo | O que faz |
-|---|---|---|---|
-| `GET` | `/questionario/perguntas` | — | Perguntas com as alternativas (sem mostrar o sentimento de cada uma). |
-| `POST` | `/questionario/responder/:idUsuario` | `respostasServer` (ids das alternativas), `humorServer`, `artistaServer`, `musicaServer` | Salva uma nova tentativa. |
-| `GET` | `/dashboard/pessoal/:idUsuario` | — | Dados da aba Pessoal. |
-| `GET` | `/dashboard/comunidade` | — | Dados da aba Comunidade. |
-| `GET` | `/dashboard/sentimentos` · `/dashboard/artistas` | — | Ranking de sentimentos e artistas das histórias (usado na Home). |
-
----
-
-## 📋 Questionário e dashboard
-
-### O questionário
-
-São **9 telas**, uma por vez, com barra de progresso e botões *Avançar* e *Voltar*:
-
-1. **6 perguntas de múltipla escolha**, que vêm do banco. Não existe resposta certa ou errada.
-2. **Humor:** "A música melhora o seu humor?", de 1 a 5.
-3. **Artista** e **música** que marcaram a vida da pessoa, em texto livre.
-
-Cada alternativa soma **1 ponto** para um dos 8 sentimentos. Se a pessoa responder de novo, **vale a última tentativa**.
-
-### Como a dashboard calcula
-
-| Indicador | Regra |
+| Cenário | Resultado esperado |
 |---|---|
-| **Sentimento principal** | O sentimento com mais pontos na última tentativa. Em caso de empate, vence o que apareceu primeiro nas perguntas. |
-| **Título ("O Nostálgico")** | Só uma regra: um adjetivo para cada sentimento. Não é um teste de personalidade. |
-| **Porcentagens da rosca** | Pontos de cada sentimento divididos pelo total de respostas (6). |
-| **Pessoas sentem o mesmo** | Quantas **outras** pessoas têm o mesmo sentimento principal. |
-| **Humor médio** | Média do humor da última tentativa de cada pessoa. |
-| **Rosca da comunidade** | O sentimento principal de cada pessoa, somado. |
-| **Artistas e músicas citados** | Contagem dos textos digitados, ignorando maiúsculas e acentos. |
+| Cadastro válido | Conta criada com hash Scrypt |
+| E-mail duplicado | HTTP 409 |
+| Senha incorreta | Login rejeitado |
+| Login SHA-1 legado válido | Migração automática do hash |
+| Acesso privado sem sessão | HTTP 401 |
+| Acesso à dashboard de outro usuário | HTTP 403 |
+| Questionário incompleto | Rejeição sem gravação parcial |
+| Questionário válido | Tentativa e respostas gravadas |
+| Segunda tentativa | Indicadores passam a considerar o maior ID |
+| Spotify indisponível | Entrada manual e funcionalidades centrais preservadas |
+| Logout | Token anterior deixa de autorizar acesso |
 
-A dashboard usa **apenas dados do próprio banco**: não depende da API do Spotify. Quem ainda não respondeu vê um convite para responder o questionário.
+### Solução de problemas
 
----
-
-## 🔒 Segurança
-
-- Consultas parametrizadas com prepared statements no banco de dados. O questionário é gravado em uma transação.
-- Senhas novas com scrypt e salt aleatório. Hashes SHA-1 antigos são migrados após login válido; contas com senha em texto puro precisam redefinir a senha.
-- Sessões de servidor com cookies HttpOnly e SameSite=Strict, válidas por oito horas. O servidor verifica a identidade nas rotas privadas; o sessionStorage só auxilia a interface.
-- Limites de requisições, validações no servidor, restrição de origem e cabeçalhos HTTP de proteção.
-- Credenciais apenas em arquivos de ambiente ignorados pelo Git.
-
-Para implantação pública, use HTTPS, configure COOKIE_SECURE=true e APP_ORIGIN com a origem HTTPS. As sessões e limites são locais ao processo; para múltiplas instâncias, utilize armazenamento compartilhado. A política de conteúdo ainda permite scripts inline por compatibilidade com o frontend acadêmico. O fórum é público: use dados fictícios em demonstrações.
-
-Se credenciais já foram versionadas, revogue-as e limpe o histórico do repositório original antes de publicar. Esta distribuição não contém o histórico Git nem arquivos de ambiente reais.
-
----
-
-## 🧰 Solução de problemas
-
-| Sintoma | Causa provável | O que fazer |
-|---|---|---|
-| `Table 'trilhasonora.tentativa' doesn't exist` | As tabelas do questionário não foram criadas. | Execute o `script-tabelas.sql` no MySQL Workbench. |
-| Erro de `fk_sentimento` nulo ao rodar o script do questionário | A tabela `sentimento` está vazia ou com nomes diferentes. | Confira os sentimentos e o esquema antes de corrigir os dados. Não recrie um banco existente. |
-| `O Spotify ainda não foi configurado no servidor` | As linhas `SPOTIFY_*` estão vazias, ou você editou o `.env` em vez do `.env.dev`. | Preencha o `.env` e reinicie o servidor. |
-| `As chaves do Spotify no .env não foram aceitas` | Espaço, aspas ou letra faltando na chave. | Copie de novo as chaves, sem espaços. |
-| `O Spotify recusou o acesso` (403) | A conta dona do app precisa ter o Premium ativo. | Verifique a assinatura. O site continua funcionando sem as capas. |
-| `O Spotify limitou as consultas` (429) | Muitas consultas seguidas. | Espere um pouco e tente de novo. |
-| `ECONNREFUSED` ou `Access denied` no terminal | MySQL desligado, ou usuário e senha errados no `.env.dev`. | Confira o MySQL e as variáveis `DB_*`. |
-| A página abre mas os dados não carregam | Você abriu o HTML direto, sem o servidor. | Acesse pelo endereço do servidor (`http://localhost:3300`). |
-| Gráficos da dashboard não aparecem | O Chart.js é carregado pela internet. | Confira a conexão. A legenda e os números continuam aparecendo. |
-| Aparece "JL" no lugar da minha foto | A imagem `public/assets/julio.jpg` não existe. | Salve a sua foto com esse nome nessa pasta. |
-
----
-
-## 🎨 Identidade visual
-
-- **Nostalgia moderna:** tema escuro, com verde (`#22c55e`) como cor da marca e **âmbar** (`#e8b86d`) como tom de vinil e papel antigo.
-- **Logo:** "Além do" em branco e "Som" em verde.
-- **Tipografia:** *Inter*, em todo o site.
-- **Elementos de memória e música:** vinil girando devagar na abertura, ondas sonoras sutis como divisores e a seção *Sobre mim* em forma de carta, com foto em polaroid. Tudo na paleta do site. Quem prefere menos movimento não vê o vinil girar.
-- **Cores dos sentimentos**, definidas como variáveis CSS:
-
-| Sentimento | Variável | Sentimento | Variável |
-|---|---|---|---|
-| Saudade | `--c-saudade` | Nostalgia | `--c-nostalgia` |
-| Alegria | `--c-alegria` | Conforto | `--c-conforto` |
-| Amor | `--c-amor` | Tristeza | `--c-tristeza` |
-| Esperança | `--c-esperanca` | Energia | `--c-energia` |
-
-- **Dashboard:** visual minimalista, com menu lateral e cartões escuros de bordas suaves.
-
----
-
-## 📚 Conceitos aplicados
-
-| Disciplina | O que foi praticado |
+| Sintoma | Diagnóstico recomendado |
 |---|---|
-| **Algoritmos** | Variáveis, vetores, repetições (`for`), condicionais, funções e validação de dados |
-| **Banco de Dados** | Modelagem (DER), chaves primárias e estrangeiras, chaves compostas, `UNIQUE`, `ON DELETE CASCADE`, `JOIN`, `GROUP BY`, subconsultas e agregações (`COUNT`, `AVG`) |
-| **Tecnologia da Informação** | API REST com Node.js e Express, organização rota → controller → model, variáveis de ambiente e integração com API externa |
-| **Pesquisa e Inovação** | Relação entre música, memória e emoção como tema do projeto |
+| `ECONNREFUSED` | Serviço MySQL parado, porta incorreta ou interface sem escuta |
+| `ETIMEDOUT` | Rede da VM, firewall ou host incorreto |
+| `ER_ACCESS_DENIED_ERROR` | Usuário, senha ou permissão de origem inválidos |
+| `ER_NO_SUCH_TABLE` | Script de instalação não importado na instância correta |
+| `EADDRINUSE` | Porta HTTP ocupada; alterar `APP_PORT` |
+| 401 após reinício | Sessões são voláteis; autenticar novamente |
+| Cookie não funciona localmente | Verificar `COOKIE_SECURE=false` para HTTP local |
+| Spotify 503 | Verificar credenciais e permissões do aplicativo externo |
+| Spotify 429 | Aguardar limite de requisições |
+
+## Identidade visual
+
+O frontend utiliza um tema escuro, com destaque verde, inspirado em interfaces musicais. A paleta abaixo corresponde às variáveis presentes em `public/css/dashboard.css`:
+
+| Elemento | Cor |
+|---|---|
+| Fundo | `#0D0F0E` |
+| Superfícies | `#151816` |
+| Bordas | `#242A26` |
+| Destaques | `#22C55E` |
+| Texto secundário | `#A3A3A3` |
+
+A interface emprega cards, gráficos de rosca, navegação lateral e componentes que destacam os dados pessoais e comunitários.
+
+## Limitações e evolução
+
+O TrilhaSonora é um projeto acadêmico funcional, não uma plataforma clínica ou uma aplicação comercial pronta para produção. A arquitetura atual utiliza uma única instância do backend e sessões/cache em memória. Reiniciar o processo invalida sessões, e múltiplas instâncias não compartilham seu estado.
+
+Próximos passos técnicos:
+
+- Adotar HTTPS com proxy reverso, cookies seguros e configuração de origem explícita;
+- Persistir sessões e rate limiting em armazenamento compartilhado para escalabilidade;
+- Reforçar a CSP e revisar todas as superfícies de renderização de conteúdo de usuários;
+- Implementar testes automatizados de unidade, integração e autorização;
+- Automatizar CI, análise de dependências e detecção de segredos;
+- Adicionar paginação às listagens públicas e índices orientados por planos de execução;
+- Implementar recuperação de senha e desativação/eliminação de contas com política de retenção;
+- Versionar o schema por migrações e documentar processos de backup/restauração;
+- Revisar consistência transacional do fluxo de publicação de músicas e relatos;
+- Considerar restrição adicional no banco para impedir mais de uma resposta por pergunta em uma tentativa.
+
+Como os relatos e nomes dos autores são públicos, uma demonstração deve utilizar dados sintéticos ou autorizados. Mudanças nas categorias emocionais podem afetar indicadores históricos, pois as respostas referenciam alternativas e sentimentos atuais.
+
+## Autoria e licença
+
+**Julio Cézar Lino dos Santos** — Ciência da Computação, São Paulo Tech School.
+
+- GitHub: [Julio-Lino](https://github.com/Julio-Lino)
+- LinkedIn: [Julio Lino](https://www.linkedin.com/in/julio-lino-58a7a2284/)
+
+Projeto Individual de Pesquisa e Inovação, desenvolvido no primeiro semestre de 2026-2, com base na estrutura acadêmica WebDataViz da SPTech.
+
+O repositório contém a licença MIT da base WebDataViz; consulte [LICENSE](LICENSE) para os termos e créditos originais. Marcas, capas de álbuns, fotografias e conteúdo de terceiros permanecem sujeitos aos direitos de seus respectivos titulares. TrilhaSonora é um projeto acadêmico independente, sem afiliação oficial com Spotify.
 
 ---
 
-## 🚧 Status e próximos passos
+<div align="center">
 
-**✅ Concluído**
-- Cadastro, login e menu por login
-- Home com *Sobre o projeto* e *Sobre mim*
-- Publicar músicas com busca e capas do Spotify
-- Comunidade pública com filtro por sentimento e player
-- Questionário e dashboard (abas Pessoal e Comunidade)
-- Perfil com remoção de músicas
+**TrilhaSonora — ouvir, sentir, lembrar.**
 
-**📌 Planejado**
-- **Editar** uma música já publicada (a API já existe)
-- Recuperação de senha
-- Senhas com hash e sessão verificada no servidor
-
----
-
-## ⚠️ Limitações conhecidas
-
-- **O link "Esqueceu sua senha?"** e a opção **"Manter conectado"** do login ainda não têm função.
-- **O Spotify tem regras próprias:** pode exigir Premium no dono do app e limita as buscas.
-- **A dashboard depende do questionário:** sem respostas, os gráficos ficam vazios.
-- **Artista e música do questionário são texto livre**, então variações de escrita contam como itens diferentes ("The Weeknd" e "Weeknd").
-- **O nome técnico do banco** (`trilhasonora`) é mantido por compatibilidade, mesmo com o projeto se chamando Além do Som.
-
----
-
-## 🖼️ Direitos de imagem
-
-As capas de álbum e fotos de artistas mostradas no site são fornecidas pela **API do Spotify** e pertencem aos seus respectivos artistas, gravadoras e fotógrafos, aparecendo aqui apenas para **fins acadêmicos e ilustrativos**. As histórias e os nomes de usuários de exemplo são **fictícios**.
-
----
-
-## 👥 Autoria e licença
-
-Projeto individual de Pesquisa e Inovação, desenvolvido por **Julio Cézar Lino dos Santos**, estudante de Ciência da Computação na **São Paulo Tech School**, São Paulo, 2026.
-
-O projeto parte da base de API do **web-data-viz** (São Paulo Tech School / BandTec Digital School), distribuída sob a licença **MIT** (arquivo `LICENSE`).
-
----
-
-<p align="center">Feito com 🎧 e muitas memórias.</p>
-
-A documentação acadêmica original foi excluída desta distribuição pública por conter identificação pessoal no nome do arquivo. Guarde-a separadamente.
+</div>
